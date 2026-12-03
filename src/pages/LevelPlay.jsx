@@ -1,0 +1,182 @@
+import { useState, useMemo } from 'react'
+import { getLevel, levels, PASS_PERCENT } from '../data/levels'
+import { useProgress } from '../context/ProgressContext'
+import QuizRunner from '../games/QuizRunner'
+import MatchGame from '../games/MatchGame'
+import WordScape from '../games/WordScape'
+
+// Convert level data into flat QuizRunner items.
+function buildItems(level) {
+  switch (level.type) {
+    case 'sequence':
+      return level.items
+    case 'mcq':
+      return level.items.map((it) => ({ ...it, kind: 'mcq' }))
+    case 'truefalse':
+      return level.items.map((it) => ({
+        kind: 'mcq',
+        prompt: it.statement,
+        options: ['True', 'False'],
+        answer: it.answer ? 0 : 1,
+        explanation: it.explanation,
+      }))
+    case 'final':
+      return level.parts.flatMap((part) =>
+        part.items.map((it) => ({
+          ...it,
+          kind: part.kind === 'wordquest' ? 'text' : it.kind === 'order' ? 'order' : 'mcq',
+          prompt: it.prompt || it.clue,
+          partLabel: part.label,
+        }))
+      )
+    default:
+      return []
+  }
+}
+
+function Confetti() {
+  const pieces = useMemo(
+    () =>
+      Array.from({ length: 36 }, (_, i) => ({
+        left: Math.random() * 100,
+        delay: Math.random() * 0.7,
+        dur: 1.8 + Math.random() * 1.8,
+        size: 7 + Math.random() * 8,
+        color: ['#b3442e', '#d9a441', '#4e8a5a', '#7a5ea8', '#e0b23a'][i % 5],
+        rot: Math.random() * 360,
+      })),
+    []
+  )
+  return (
+    <div className="confetti" aria-hidden="true">
+      {pieces.map((p, i) => (
+        <span
+          key={i}
+          style={{
+            left: `${p.left}%`,
+            width: p.size,
+            height: p.size,
+            background: p.color,
+            animationDelay: `${p.delay}s`,
+            animationDuration: `${p.dur}s`,
+            transform: `rotate(${p.rot}deg)`,
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
+function Results({ level, result, onRetry }) {
+  const next = levels.find((l) => l.id === level.id + 1)
+  const { totalPoints, badges, perfectBadges } = useProgress()
+  const isFinal = result.passed && !next
+  return (
+    <div className={`results ${result.passed ? 'passed' : 'failed'}`}>
+      {result.passed && <Confetti />}
+      <div className="results-emoji">{result.perfect ? '💯' : result.passed ? '🎉' : '🧵'}</div>
+      <h2>
+        {isFinal
+          ? 'Congratulations, Stitch Master!'
+          : result.perfect
+            ? 'Perfect score!'
+            : result.passed
+              ? 'Level passed!'
+              : 'Keep practicing!'}
+      </h2>
+      <p className="results-score">
+        {result.correct} / {result.total} correct — {result.percent}%
+      </p>
+      {isFinal ? (
+        <>
+          <p>
+            You completed all {levels.length} levels of the Basic Hand Stitches module!
+          </p>
+          <p className="results-total">
+            Final points: <strong>{totalPoints}</strong> · Badges: <strong>{badges.length}/10</strong> ·
+            Perfect scores: <strong>{perfectBadges.length}</strong>
+          </p>
+        </>
+      ) : (
+        <p>
+          {result.passed
+            ? `You earned ${result.correct * level.pointsPerCorrect} points and the "${level.badge}" badge${result.perfect ? ' with a perfect-score bonus' : ''}!`
+            : `You need at least ${PASS_PERCENT}% to unlock the next level. You can retake this level as many times as you like — learning is the goal!`}
+        </p>
+      )}
+      <div className="results-actions">
+        {!result.passed && (
+          <button className="btn primary" onClick={onRetry}>Try again</button>
+        )}
+        {result.passed && next && (
+          <a className="btn primary" href={`#/level/${next.id}`}>Next level: {next.title} →</a>
+        )}
+        {isFinal && (
+          <a className="btn primary" href="#/achievements">View achievements →</a>
+        )}
+        {result.passed && (
+          <button className="btn ghost" onClick={onRetry}>Play again</button>
+        )}
+        <a className="btn ghost" href="#/levels">All levels</a>
+      </div>
+    </div>
+  )
+}
+
+export default function LevelPlay({ id }) {
+  const level = getLevel(id)
+  const { isLevelUnlocked, recordLevelResult } = useProgress()
+  const [attempt, setAttempt] = useState(0)
+  const [result, setResult] = useState(null)
+
+  if (!level) return <div className="page"><p>Level not found.</p></div>
+
+  if (!isLevelUnlocked(level.id)) {
+    return (
+      <div className="page">
+        <a href="#/levels" className="back-link">← All levels</a>
+        <div className="locked-screen">
+          <div className="results-emoji">🔒</div>
+          <h2>Level {level.id}: {level.title} is locked</h2>
+          {level.id === 1 ? (
+            <>
+              <p>Read the Study Guide first to unlock this challenge.</p>
+              <a className="btn primary" href="#/study">Go to Study Guide</a>
+            </>
+          ) : (
+            <>
+              <p>Pass Level {level.id - 1} to unlock this challenge.</p>
+              <a className="btn primary" href={`#/level/${level.id - 1}`}>Go to Level {level.id - 1}</a>
+            </>
+          )}
+        </div>
+      </div>
+    )
+  }
+
+  function handleFinish(correct, total) {
+    setResult(recordLevelResult(level.id, correct, total))
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  return (
+    <div className="page">
+      <a href="#/levels" className="back-link">← All levels</a>
+      <header className="level-header">
+        <span className="lesson-num">Level {level.id}</span>
+        <h1>{level.title}</h1>
+        <p className="page-sub">{level.description}</p>
+      </header>
+
+      {result ? (
+        <Results level={level} result={result} onRetry={() => { setResult(null); setAttempt(attempt + 1) }} />
+      ) : level.type === 'match' ? (
+        <MatchGame key={attempt} level={level} onFinish={handleFinish} />
+      ) : level.type === 'wordscape' ? (
+        <WordScape key={attempt} level={level} onFinish={handleFinish} />
+      ) : (
+        <QuizRunner key={attempt} items={buildItems(level)} onFinish={handleFinish} />
+      )}
+    </div>
+  )
+}
