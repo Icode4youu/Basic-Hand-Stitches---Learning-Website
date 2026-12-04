@@ -145,9 +145,6 @@ export default function Landing() {
               <button className="btn lp-cta-primary" onClick={openAuth}>
                 Start your journey <span className="cta-arrow">→</span>
               </button>
-              <button className="btn lp-cta-secondary" onClick={openAuth}>
-                🔑 Sign in
-              </button>
             </div>
             <p className="lp-cta-note">Free to join — takes 10 seconds to start playing.</p>
           </div>
