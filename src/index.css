@@ -1040,3 +1040,25 @@ main.bare > * { animation: none; }
 /* sfx toggle */
 .sfx-btn { cursor: pointer; border: 1px solid var(--border); font-size: 0.85rem; }
 .sfx-btn:hover { border-color: var(--accent); }
+
+/* ---------- landing mobile polish ---------- */
+@media (max-width: 900px) {
+  .lp-demo-slot { justify-content: center; }
+  .demo-card { max-width: 400px; }
+}
+@media (max-width: 560px) {
+  .lp-feature-grid { grid-template-columns: 1fr; }
+  .lp-steps { grid-template-columns: 1fr; }
+  .lp-cta-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .lp-footer-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .lp-footer-note { margin-left: 0; }
+  .demo-card { padding: 16px 14px; }
+  .demo-box { width: 34px; height: 40px; font-size: 1rem; }
+  .demo-tile { width: 30px; height: 34px; font-size: 0.85rem; }
+  .get-app-badges { gap: 10px; }
+  .get-app-badges span { font-size: 0.68rem; }
+}
+@media (max-width: 380px) {
+  .demo-box { width: 30px; height: 36px; }
+  .demo-tile { width: 27px; height: 30px; }
+}
