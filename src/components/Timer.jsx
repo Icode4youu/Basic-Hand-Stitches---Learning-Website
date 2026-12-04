@@ -10,7 +10,8 @@ export default function Timer({ seconds = 20, running = true, resetKey, onExpire
 
   useEffect(() => {
     setLeft(seconds)
-    expired.current = false
+    // Block expiry until the countdown actually ticks down again.
+    expired.current = true
   }, [resetKey, seconds])
 
   useEffect(() => {
@@ -22,6 +23,8 @@ export default function Timer({ seconds = 20, running = true, resetKey, onExpire
       }
       return
     }
+    // Time remains → arm the timer so it can expire when it reaches 0.
+    expired.current = false
     const t = setTimeout(() => setLeft((s) => s - 1), 1000)
     return () => clearTimeout(t)
   }, [running, left])
