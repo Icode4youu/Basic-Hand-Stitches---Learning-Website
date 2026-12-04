@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ProgressProvider, useProgress } from './context/ProgressContext'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import Home from './pages/Home'
