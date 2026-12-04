@@ -120,7 +120,7 @@ function Routed() {
   return (
     <div className="app">
       <Header />
-      <main>
+      <main className={user ? '' : 'bare'}>
         <ErrorBoundary>{content}</ErrorBoundary>
       </main>
       {user && <BottomNav />}
