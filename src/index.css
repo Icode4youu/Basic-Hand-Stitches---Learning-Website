@@ -814,6 +814,7 @@ body { overscroll-behavior-y: none; }
 .lp-stitches .stitch-fig figcaption { font-size: 0.6rem; }
 
 /* floating emoji deco */
+.lp-floats { position: absolute; inset: 0; pointer-events: none; }
 .lp-float { position: absolute; font-size: 2rem; opacity: 0.2; animation: drift 9s ease-in-out infinite; }
 .lp-float.e1 { top: 10%; left: 46%; animation-duration: 8s; }
 .lp-float.e2 { top: 62%; left: 52%; animation-duration: 11s; animation-delay: 1.4s; font-size: 1.6rem; }
