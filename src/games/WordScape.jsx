@@ -1,4 +1,7 @@
 import { useMemo, useState } from 'react'
+import Timer from '../components/Timer'
+
+const TIME_LIMIT = 20
 
 // Wordscapes-style game: for each clue, the student taps scrambled
 // letter tiles to fill the answer boxes. Wrong answers can be fixed
@@ -20,6 +23,7 @@ export default function WordScape({ level, onFinish }) {
   const [done, setDone] = useState(false) // solved or revealed
   const [hadWrong, setHadWrong] = useState(false)
   const [revealed, setRevealed] = useState(false)
+  const [timedOut, setTimedOut] = useState(false)
   const [slots, setSlots] = useState([]) // {tileId, letter} | null per letter index
   const [usedTiles, setUsedTiles] = useState(new Set())
 
@@ -102,6 +106,12 @@ export default function WordScape({ level, onFinish }) {
     setDone(true)
   }
 
+  function handleTimeout() {
+    if (done) return
+    setTimedOut(true)
+    setDone(true)
+  }
+
   function handleNext() {
     if (isLast) {
       onFinish(correctCount, items.length)
@@ -113,10 +123,11 @@ export default function WordScape({ level, onFinish }) {
     setDone(false)
     setHadWrong(false)
     setRevealed(false)
+    setTimedOut(false)
   }
 
-  // When revealed, display the answer letters.
-  const displaySlots = revealed
+  // When revealed (or timed out), display the answer letters.
+  const displaySlots = revealed || timedOut
     ? letters.map((letter) => ({ letter }))
     : slotState
 
@@ -128,6 +139,12 @@ export default function WordScape({ level, onFinish }) {
       <p className="quiz-counter">
         Word {index + 1} of {items.length}
       </p>
+      <Timer
+        seconds={TIME_LIMIT}
+        running={!done}
+        resetKey={index}
+        onExpire={handleTimeout}
+      />
       <h3 className="quiz-prompt">{item.clue}</h3>
 
       <div className="ws-answer">
@@ -136,7 +153,7 @@ export default function WordScape({ level, onFinish }) {
             {group.map((i) => (
               <button
                 key={i}
-                className={`ws-box ${displaySlots[i] ? 'filled' : ''} ${displaySlots[i]?.locked ? 'locked' : ''} ${done ? (revealed ? 'revealed' : 'correct') : ''}`}
+                className={`ws-box ${displaySlots[i] ? 'filled' : ''} ${displaySlots[i]?.locked ? 'locked' : ''} ${done ? (revealed || timedOut ? 'revealed' : 'correct') : ''}`}
                 onClick={() => removeSlot(i)}
                 disabled={!editable}
               >
@@ -147,7 +164,7 @@ export default function WordScape({ level, onFinish }) {
         ))}
       </div>
 
-      {!revealed && (
+      {!revealed && !timedOut && (
         <div className="ws-pool">
           {pool.map((tile) => (
             <button
@@ -163,13 +180,15 @@ export default function WordScape({ level, onFinish }) {
       )}
 
       {done ? (
-        <div className={`feedback ${revealed ? 'bad' : 'good'}`}>
+        <div className={`feedback ${revealed || timedOut ? 'bad' : 'good'}`}>
           <strong>
-            {revealed
-              ? `The answer is "${item.answer.toUpperCase()}".`
-              : hadWrong
-                ? 'Correct — but no point this time. Study the word!'
-                : 'Correct!'}
+            {timedOut
+              ? `Time's up! The answer is "${item.answer.toUpperCase()}".`
+              : revealed
+                ? `The answer is "${item.answer.toUpperCase()}".`
+                : hadWrong
+                  ? 'Correct — but no point this time. Study the word!'
+                  : 'Correct!'}
           </strong>
         </div>
       ) : hadWrong ? (

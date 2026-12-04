@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import StitchIllustration from '../components/StitchIllustration'
+import Timer from '../components/Timer'
+
+const TIME_LIMIT = 20
 
 // Unified quiz engine. Items have kind: 'mcq' | 'text' | 'order'.
 // Shows immediate feedback with an explanation after every answer.
@@ -49,6 +52,7 @@ export default function QuizRunner({ items, onFinish }) {
   const [index, setIndex] = useState(0)
   const [picked, setPicked] = useState(null) // option index (mcq) or text or order array
   const [checked, setChecked] = useState(false)
+  const [timedOut, setTimedOut] = useState(false)
   const [correctCount, setCorrectCount] = useState(0)
 
   const item = items[index]
@@ -67,7 +71,8 @@ export default function QuizRunner({ items, onFinish }) {
       return item.accept.map(normalize).includes(ans)
     }
     if (item.kind === 'order') {
-      return item.correct.every((v, i) => picked[i] === v)
+      const pick = picked ?? []
+      return item.correct.every((v, i) => pick[i] === v)
     }
     return picked === item.answer
   }
@@ -80,6 +85,13 @@ export default function QuizRunner({ items, onFinish }) {
     if (isCorrect()) setCorrectCount((c) => c + 1)
   }
 
+  // Timer ran out: reveal the answer and count it as wrong.
+  function handleTimeout() {
+    if (checked) return
+    setTimedOut(true)
+    setChecked(true)
+  }
+
   function handleNext() {
     if (isLast) {
       onFinish(correctCount, items.length)
@@ -88,6 +100,7 @@ export default function QuizRunner({ items, onFinish }) {
     setIndex(index + 1)
     setPicked(null)
     setChecked(false)
+    setTimedOut(false)
   }
 
   return (
@@ -98,6 +111,12 @@ export default function QuizRunner({ items, onFinish }) {
       <p className="quiz-counter">
         Question {index + 1} of {items.length}
       </p>
+      <Timer
+        seconds={TIME_LIMIT}
+        running={!checked}
+        resetKey={index}
+        onExpire={handleTimeout}
+      />
 
       {item.partLabel && <p className="part-label">{item.partLabel}</p>}
       <h3 className="quiz-prompt">{item.prompt || item.clue}</h3>
@@ -148,7 +167,7 @@ export default function QuizRunner({ items, onFinish }) {
 
       {checked && (
         <div className={`feedback ${correct ? 'good' : 'bad'}`}>
-          <strong>{correct ? 'Correct!' : `Not quite — the answer is "${item.kind === 'text' ? item.answer : item.kind === 'mcq' ? item.options[item.answer] : 'shown above'}".`}</strong>
+          <strong>{correct ? 'Correct!' : timedOut ? `Time's up! The answer is "${item.kind === 'text' ? item.answer : item.kind === 'mcq' ? item.options[item.answer] : 'shown above'}".` : `Not quite — the answer is "${item.kind === 'text' ? item.answer : item.kind === 'mcq' ? item.options[item.answer] : 'shown above'}".`}</strong>
           {item.explanation && <p>{item.explanation}</p>}
         </div>
       )}

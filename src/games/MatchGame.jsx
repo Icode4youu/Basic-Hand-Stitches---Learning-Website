@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import StitchIllustration from '../components/StitchIllustration'
+import Timer from '../components/Timer'
+
+const TIME_LIMIT = 60 // seconds for the whole matching board
 
 // Match stitch names to their descriptions. Each stitch card shows its
 // illustration; the student picks the matching description for each one.
@@ -15,6 +18,7 @@ const STITCH_KEY = {
 export default function MatchGame({ level, onFinish }) {
   const [matches, setMatches] = useState({}) // leftIndex -> rightKey
   const [checked, setChecked] = useState(false)
+  const [timedOut, setTimedOut] = useState(false)
 
   const allMatched = Object.keys(matches).length === level.left.length
 
@@ -26,12 +30,24 @@ export default function MatchGame({ level, onFinish }) {
     setChecked(true)
   }
 
+  function handleTimeout() {
+    if (checked) return
+    setTimedOut(true)
+    setChecked(true)
+  }
+
   function handleFinish() {
     onFinish(correctCount(), level.left.length)
   }
 
   return (
     <div className="match-game">
+      <Timer seconds={TIME_LIMIT} running={!checked} resetKey={0} onExpire={handleTimeout} />
+      {timedOut && (
+        <div className="feedback bad">
+          <strong>Time's up! Check the correct answers below.</strong>
+        </div>
+      )}
       <div className="match-grid">
         {level.left.map((name, i) => {
           const chosen = matches[i]
