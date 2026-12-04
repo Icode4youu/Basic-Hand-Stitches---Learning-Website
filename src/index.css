@@ -1269,3 +1269,38 @@ main.bare > * { animation: none; }
 
 /* equal-width confirm modal buttons */
 .confirm-actions .btn { flex: 1; }
+
+/* ---------- hero demo composition ---------- */
+.lp-demo-slot { position: relative; }
+.lp-float-card {
+  position: absolute; z-index: 2;
+  background: var(--card); border-radius: 10px; padding: 8px 14px;
+  font-size: 0.78rem; font-weight: 800; color: var(--text);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  animation: floaty 5s ease-in-out infinite;
+}
+.lp-float-card.fc1 { top: -14px; right: 18px; transform: rotate(4deg); animation-delay: 0.8s; }
+.lp-float-card.fc2 { bottom: -12px; left: 16px; transform: rotate(-4deg); animation-delay: 2.2s; }
+
+.demo-card { padding: 18px 22px; }
+.demo-top { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+.demo-timer {
+  flex: 0 0 90px; height: 8px; border-radius: 999px;
+  background: var(--bg); border: 1px solid var(--border); overflow: hidden;
+}
+.demo-timer i {
+  display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #f0a35e);
+  animation: demoTimer 5.2s linear infinite;
+}
+@keyframes demoTimer { from { width: 100%; } to { width: 8%; } }
+.demo-result { min-height: 34px; display: flex; align-items: center; justify-content: center; }
+.demo-badge { margin-top: 0; }
+
+/* stitch strip inside hero */
+.lp-stitches { display: flex; gap: 10px; margin-top: 30px; }
+.lp-stitches .stitch-fig {
+  width: 96px; flex: 0 0 auto; background: var(--card); border-radius: 10px;
+  padding: 6px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+.lp-stitches .stitch-fig figcaption { font-size: 0.58rem; }

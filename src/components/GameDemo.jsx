@@ -34,7 +34,10 @@ export default function GameDemo() {
 
   return (
     <div className="demo-card" aria-hidden="true">
-      <span className="demo-kicker">🎮 Live preview</span>
+      <div className="demo-top">
+        <span className="demo-kicker">Level 1 · Word Quest</span>
+        <span className="demo-timer"><i /></span>
+      </div>
       <p className="demo-clue">{clue}?</p>
       <div className="demo-boxes">
         {word.split('').map((l, i) => (
@@ -53,7 +56,9 @@ export default function GameDemo() {
           </span>
         ))}
       </div>
-      {ok && <span className="demo-badge">✨ Correct! +10 pts</span>}
+      <div className="demo-result">
+        {ok && <span className="demo-badge">✨ Correct! +10 pts</span>}
+      </div>
     </div>
   )
 }

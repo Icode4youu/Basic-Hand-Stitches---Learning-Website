@@ -148,9 +148,16 @@ export default function Landing() {
               </button>
             </div>
             <p className="lp-cta-note">Free to join — takes 10 seconds to start playing.</p>
+            <div className="lp-stitches">
+              {['running', 'backstitch', 'basting', 'blanket', 'slip'].map((t) => (
+                <StitchIllustration key={t} type={t} />
+              ))}
+            </div>
           </div>
 
           <div className="lp-demo-slot">
+            <div className="lp-float-card fc1">🏅 Stitch Explorer</div>
+            <div className="lp-float-card fc2">✨ +10 pts</div>
             <GameDemo />
           </div>
         </div>
