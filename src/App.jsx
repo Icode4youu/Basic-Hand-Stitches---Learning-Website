@@ -33,16 +33,18 @@ function useHashRoute() {
 function Header() {
   const { totalPoints, stars, cloudUserId, syncError, lastSync } = useProgress()
   const { user, signOut } = useAuth()
-  const [confirming, setConfirming] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [confirmOpen, setConfirmOpen] = useState(false)
+  const menuRef = useRef(null)
 
-  function handleSignOut() {
-    if (!confirming) {
-      setConfirming(true)
-      setTimeout(() => setConfirming(false), 3000)
-      return
+  // Close the profile menu when clicking anywhere else.
+  useEffect(() => {
+    const onDown = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false)
     }
-    signOut()
-  }
+    document.addEventListener('mousedown', onDown)
+    return () => document.removeEventListener('mousedown', onDown)
+  }, [])
   return (
     <header className="site-header">
       <a className="brand" href="#/">
@@ -81,21 +83,34 @@ function Header() {
           </>
         )}
         {user ? (
-          <span className="user-chip" title={user.email || 'Guest'}>
-            {user.picture ? (
-              <img src={user.picture} alt="" className="user-avatar" referrerPolicy="no-referrer" />
-            ) : (
-              <span className="user-avatar guest">{user.name?.[0]?.toUpperCase() ?? 'G'}</span>
-            )}
-            <span className="user-name">{user.name?.split(' ')[0]}</span>
+          <div className="user-menu-wrap" ref={menuRef}>
             <button
-              className={`signout-btn ${confirming ? 'confirming' : ''}`}
-              onClick={handleSignOut}
-              title={confirming ? 'Click again to sign out' : 'Sign out'}
+              className="user-chip"
+              title={user.email || 'Guest'}
+              onClick={() => setMenuOpen((o) => !o)}
             >
-              {confirming ? 'Sure?' : '⏻'}
+              {user.picture ? (
+                <img src={user.picture} alt="" className="user-avatar" referrerPolicy="no-referrer" />
+              ) : (
+                <span className="user-avatar guest">{user.name?.[0]?.toUpperCase() ?? 'G'}</span>
+              )}
+              <span className="user-name">{user.name?.split(' ')[0]}</span>
+              <Icon name="arrow" size={12} className={`chev ${menuOpen ? 'up' : ''}`} />
             </button>
-          </span>
+            {menuOpen && (
+              <div className="user-menu">
+                <button
+                  className="user-menu-item"
+                  onClick={() => {
+                    setMenuOpen(false)
+                    setConfirmOpen(true)
+                  }}
+                >
+                  <Icon name="lock" size={14} /> Log out
+                </button>
+              </div>
+            )}
+          </div>
         ) : (
           <button
             className="stat signin-link"
@@ -105,6 +120,34 @@ function Header() {
           </button>
         )}
       </div>
+
+      {confirmOpen && (
+        <div
+          className="auth-overlay"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setConfirmOpen(false)
+          }}
+        >
+          <div className="confirm-modal">
+            <h3>Log out?</h3>
+            <p>Are you sure you want to log out? Your progress is saved to your account.</p>
+            <div className="confirm-actions">
+              <button className="btn ghost" onClick={() => setConfirmOpen(false)}>
+                Cancel
+              </button>
+              <button
+                className="btn primary"
+                onClick={() => {
+                  setConfirmOpen(false)
+                  signOut()
+                }}
+              >
+                Log out
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   )
 }

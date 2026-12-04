@@ -1214,3 +1214,32 @@ main.bare > * { animation: none; }
 .lb-name { flex: 1; font-weight: 700; font-size: 0.9rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lb-name em { font-style: normal; font-weight: 600; color: var(--muted); font-size: 0.8rem; }
 .lb-pts { font-weight: 800; font-size: 0.85rem; color: var(--accent); }
+
+/* ---------- profile dropdown + logout modal ---------- */
+.user-menu-wrap { position: relative; }
+.user-chip { cursor: pointer; }
+.user-chip .chev { color: var(--muted); transform: rotate(90deg); transition: transform 0.15s; }
+.user-chip .chev.up { transform: rotate(-90deg); }
+.user-menu {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 60;
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: var(--shadow); padding: 4px; min-width: 130px;
+  animation: popIn 0.18s ease both;
+}
+.user-menu-item {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  background: none; border: none; padding: 8px 12px; border-radius: 8px;
+  font-family: inherit; font-size: 0.85rem; font-weight: 700; color: var(--text);
+  cursor: pointer; text-align: left;
+}
+.user-menu-item:hover { background: var(--accent-soft); color: var(--accent); }
+
+.confirm-modal {
+  background: var(--card); border-radius: var(--radius); padding: 26px;
+  max-width: 340px; width: 100%; text-align: center;
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.32);
+  animation: popIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+}
+.confirm-modal h3 { margin: 0 0 6px; }
+.confirm-modal p { margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; }
+.confirm-actions { display: flex; gap: 10px; justify-content: center; }
