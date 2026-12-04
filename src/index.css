@@ -792,9 +792,11 @@ main.bare > * { animation: none; }
 }
 .lp-hero-inner {
   max-width: 1280px; margin: 0 auto; padding: 56px 40px;
-  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(330px, 0.85fr);
-  gap: 38px; align-items: center; position: relative; z-index: 1;
+  display: flex; flex-wrap: wrap; gap: 38px; align-items: center;
+  position: relative; z-index: 1;
 }
+.lp-left { flex: 1 1 520px; }
+.lp-demo-slot { flex: 1 1 340px; min-width: 0; display: flex; justify-content: center; }
 .lp-left { color: #fff; min-width: 0; }
 .lp-pill {
   display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em;
@@ -829,7 +831,7 @@ main.bare > * { animation: none; }
 }
 
 @media (max-width: 900px) {
-  .lp-hero-inner { grid-template-columns: 1fr; padding: 36px 24px 34px; gap: 26px; }
+  .lp-hero-inner { padding: 36px 24px 34px; gap: 26px; }
   .landing .landing-card { justify-self: stretch; max-width: none; }
 }
 @media (max-width: 520px) {
@@ -977,7 +979,6 @@ main.bare > * { animation: none; }
 }
 
 /* ---------- game demo (hero preview) ---------- */
-.lp-demo-slot { min-width: 0; display: flex; justify-content: flex-end; }
 .demo-card {
   background: var(--card); border-radius: 18px; padding: 22px 24px;
   width: 100%; max-width: 380px; text-align: center;
@@ -1043,7 +1044,6 @@ main.bare > * { animation: none; }
 
 /* ---------- landing mobile polish ---------- */
 @media (max-width: 900px) {
-  .lp-demo-slot { justify-content: center; }
   .demo-card { max-width: 400px; }
 }
 @media (max-width: 560px) {
