@@ -9,6 +9,7 @@ export default function ProgressTracker() {
 
   return (
     <div className="page">
+      <a href="#/" className="back-link">← Dashboard</a>
       <h1>Progress Tracker</h1>
       <p className="page-sub">Completed levels and learning progress.</p>
 

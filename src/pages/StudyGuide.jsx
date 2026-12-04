@@ -46,6 +46,7 @@ export default function StudyGuide() {
 
   return (
     <div className="page lesson">
+      <a href="#/" className="back-link">← Dashboard</a>
       <header className="lesson-header">
         <span className="lesson-num">Study Guide</span>
         <h1>Basic Hand Stitches</h1>

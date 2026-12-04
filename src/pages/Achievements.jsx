@@ -6,6 +6,7 @@ export default function Achievements() {
 
   return (
     <div className="page">
+      <a href="#/" className="back-link">← Dashboard</a>
       <h1>Achievements</h1>
       <p className="page-sub">Points, stars, badges, and rewards you've earned.</p>
 

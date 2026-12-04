@@ -6,6 +6,7 @@ export default function Levels() {
 
   return (
     <div className="page">
+      <a href="#/" className="back-link">← Dashboard</a>
       <h1>Challenge Levels</h1>
       <p className="page-sub">
         Pass each level ({PASS_PERCENT}% or higher) to unlock the next. Score 100% for a bonus badge!

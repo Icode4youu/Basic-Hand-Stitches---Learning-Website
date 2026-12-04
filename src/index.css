@@ -532,6 +532,10 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 24px 28
   color: var(--muted); padding: 0 2px;
 }
 .signout-btn:hover { color: var(--accent); }
+.signout-btn.confirming {
+  color: #fff; background: var(--accent); border-radius: 8px;
+  padding: 2px 8px; font-size: 0.78rem;
+}
 .signin-link { font-weight: 700; }
 
 /* countdown timer */

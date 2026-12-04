@@ -29,6 +29,16 @@ function useHashRoute() {
 function Header() {
   const { totalPoints, stars } = useProgress()
   const { user, signOut } = useAuth()
+  const [confirming, setConfirming] = useState(false)
+
+  function handleSignOut() {
+    if (!confirming) {
+      setConfirming(true)
+      setTimeout(() => setConfirming(false), 3000)
+      return
+    }
+    signOut()
+  }
   return (
     <header className="site-header">
       <a className="brand" href="#/">
@@ -58,7 +68,13 @@ function Header() {
               <span className="user-avatar guest">{user.name?.[0]?.toUpperCase() ?? 'G'}</span>
             )}
             <span className="user-name">{user.name?.split(' ')[0]}</span>
-            <button className="signout-btn" onClick={signOut} title="Sign out">⏻</button>
+            <button
+              className={`signout-btn ${confirming ? 'confirming' : ''}`}
+              onClick={handleSignOut}
+              title={confirming ? 'Click again to sign out' : 'Sign out'}
+            >
+              {confirming ? 'Sure?' : '⏻'}
+            </button>
           </span>
         ) : null}
       </div>
