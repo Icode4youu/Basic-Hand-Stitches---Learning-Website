@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import StitchIllustration from '../components/StitchIllustration'
 import Timer from '../components/Timer'
+import { sfx } from '../lib/sfx'
 
 const TIME_LIMIT = 60 // seconds for the whole matching board
 
@@ -28,10 +29,13 @@ export default function MatchGame({ level, onFinish }) {
 
   function handleCheck() {
     setChecked(true)
+    if (correctCount() === level.left.length) sfx.pop()
+    else sfx.buzz()
   }
 
   function handleTimeout() {
     if (checked) return
+    sfx.buzz()
     setTimedOut(true)
     setChecked(true)
   }

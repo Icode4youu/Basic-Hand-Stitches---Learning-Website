@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import StitchIllustration from '../components/StitchIllustration'
 import Timer from '../components/Timer'
+import { sfx } from '../lib/sfx'
 
 const TIME_LIMIT = 20
 
@@ -82,12 +83,18 @@ export default function QuizRunner({ items, onFinish }) {
   function handleCheck() {
     if (!answered) return
     setChecked(true)
-    if (isCorrect()) setCorrectCount((c) => c + 1)
+    if (isCorrect()) {
+      setCorrectCount((c) => c + 1)
+      sfx.pop()
+    } else {
+      sfx.buzz()
+    }
   }
 
   // Timer ran out: reveal the answer and count it as wrong.
   function handleTimeout() {
     if (checked) return
+    sfx.buzz()
     setTimedOut(true)
     setChecked(true)
   }

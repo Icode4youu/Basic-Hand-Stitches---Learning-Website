@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import Timer from '../components/Timer'
+import { sfx } from '../lib/sfx'
 
 const TIME_LIMIT = 20
 
@@ -81,8 +82,10 @@ export default function WordScape({ level, onFinish }) {
     if (guess === letters.join('')) {
       setDone(true)
       if (!hadWrong) setCorrectCount((c) => c + 1)
+      sfx.pop()
       return
     }
+    sfx.buzz()
     // Wrong: keep correct-position letters locked (green),
     // return misplaced letters to the pool.
     setHadWrong(true)
@@ -108,6 +111,7 @@ export default function WordScape({ level, onFinish }) {
 
   function handleTimeout() {
     if (done) return
+    sfx.buzz()
     setTimedOut(true)
     setDone(true)
   }

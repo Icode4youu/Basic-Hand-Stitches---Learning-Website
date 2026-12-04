@@ -975,3 +975,68 @@ main.bare > * { animation: none; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- game demo (hero preview) ---------- */
+.lp-demo-slot { min-width: 0; display: flex; justify-content: flex-end; }
+.demo-card {
+  background: var(--card); border-radius: 18px; padding: 22px 24px;
+  width: 100%; max-width: 380px; text-align: center;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+  animation: floaty 6s ease-in-out infinite;
+}
+.demo-kicker { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; }
+.demo-clue { font-weight: 700; font-size: 0.95rem; margin: 10px 0 16px; }
+.demo-boxes { display: flex; gap: 7px; justify-content: center; margin-bottom: 14px; }
+.demo-box {
+  width: 40px; height: 44px; border-radius: 8px; border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1.15rem; background: var(--bg);
+  transition: all 0.2s;
+}
+.demo-box.filled { border-color: var(--accent); background: #fff; }
+.demo-box.ok { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+.demo-pool { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; }
+.demo-tile {
+  width: 34px; height: 38px; border-radius: 8px; background: var(--accent);
+  color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center;
+  font-size: 0.95rem; transition: all 0.25s;
+}
+.demo-tile.used { opacity: 0.25; transform: scale(0.85); }
+.demo-badge {
+  display: inline-block; margin-top: 14px; background: var(--green-soft);
+  color: var(--green); font-weight: 800; font-size: 0.85rem;
+  padding: 6px 16px; border-radius: 999px;
+  animation: popIn 0.35s ease both;
+}
+
+/* ---------- FAQ + landing footer ---------- */
+.lp-inner-narrow { max-width: 720px; }
+.lp-faq { display: flex; flex-direction: column; gap: 10px; }
+.lp-faq details {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 0; overflow: hidden;
+}
+.lp-faq summary {
+  padding: 16px 20px; font-weight: 700; cursor: pointer; font-size: 0.95rem;
+  list-style: none; display: flex; align-items: center; gap: 10px;
+}
+.lp-faq summary::before { content: '＋'; color: var(--accent); font-weight: 800; }
+.lp-faq details[open] summary::before { content: '−'; }
+.lp-faq summary:hover { color: var(--accent); }
+.lp-faq details p { margin: 0; padding: 0 20px 16px; color: var(--muted); font-size: 0.9rem; }
+
+.lp-footer {
+  background: #16263f; color: #cfdcec; padding: 26px 28px;
+}
+.lp-footer-inner {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.lp-footer-brand { font-weight: 800; color: #fff; }
+.lp-footer-nav { display: flex; gap: 18px; }
+.lp-footer-nav a { font-size: 0.85rem; font-weight: 600; }
+.lp-footer-nav a:hover { color: #ffd98a; }
+.lp-footer-note { margin-left: auto; font-size: 0.78rem; opacity: 0.75; }
+
+/* sfx toggle */
+.sfx-btn { cursor: pointer; border: 1px solid var(--border); font-size: 0.85rem; }
+.sfx-btn:hover { border-color: var(--accent); }

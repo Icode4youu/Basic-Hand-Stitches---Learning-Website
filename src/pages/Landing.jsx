@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext'
 import { supabaseConfigured } from '../config'
 import { levels } from '../data/levels'
 import StitchIllustration from '../components/StitchIllustration'
+import GameDemo from '../components/GameDemo'
 
 const LEVEL_EMOJI = ['🔤', '🧩', '🪡', '🔍', '✍️', '⚖️', '🕵️', '🧵', '❓', '👑']
 
@@ -149,6 +150,10 @@ export default function Landing() {
               </button>
             </div>
           </div>
+
+          <div className="lp-demo-slot">
+            <GameDemo />
+          </div>
         </div>
       </section>
 
@@ -267,6 +272,36 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* ---------- FAQ ---------- */}
+      <section className="lp-section reveal">
+        <div className="lp-inner lp-inner-narrow">
+          <span className="lp-sec-kicker">Questions</span>
+          <h2 className="lp-sec-title">Frequently asked</h2>
+          <div className="lp-faq">
+            <details>
+              <summary>Is StitchQuest free?</summary>
+              <p>Yes — everything is free. Sign in with Google, an email, or just continue as a guest and start playing right away.</p>
+            </details>
+            <details>
+              <summary>Do I need an account to play?</summary>
+              <p>No — guest mode works too. But an account saves your progress in the cloud so you can continue on any device.</p>
+            </details>
+            <details>
+              <summary>Can I play on my phone?</summary>
+              <p>Absolutely — the site is fully responsive and works great on phones. You can also download the Android app or scan the QR code above.</p>
+            </details>
+            <details>
+              <summary>What happens if the timer runs out?</summary>
+              <p>The question counts as wrong and the correct answer is shown — you learn either way. Retakes are always free.</p>
+            </details>
+            <details>
+              <summary>How do I earn badges?</summary>
+              <p>Pass a level with 80% or higher to earn its badge. Score a perfect 100% for a special bonus badge — collect all 10!</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
       {/* ---------- FINAL CTA ---------- */}
       <section className="lp-cta">
         <h2>Ready to become a Stitch Master?</h2>
@@ -275,6 +310,21 @@ export default function Landing() {
           🚀 Start your journey
         </button>
       </section>
+
+      {/* ---------- FOOTER ---------- */}
+      <footer className="lp-footer">
+        <div className="lp-inner lp-footer-inner">
+          <span className="lp-footer-brand">🪡 StitchQuest</span>
+          <nav className="lp-footer-nav">
+            <a href="#top" onClick={scrollTop}>Home</a>
+            <a href="/stitchquest.apk" download="StitchQuest.apk">Download App</a>
+            <a href="/qr-code.png" target="_blank" rel="noreferrer">QR Code</a>
+          </nav>
+          <span className="lp-footer-note">
+            Basic Hand Stitches — Gamified Learning Module
+          </span>
+        </div>
+      </footer>
 
       {/* ---------- AUTH MODAL ---------- */}
       {authOpen && (

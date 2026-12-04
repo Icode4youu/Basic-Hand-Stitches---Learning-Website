@@ -1,6 +1,7 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { getLevel, levels, PASS_PERCENT } from '../data/levels'
 import { useProgress } from '../context/ProgressContext'
+import { sfx } from '../lib/sfx'
 import QuizRunner from '../games/QuizRunner'
 import MatchGame from '../games/MatchGame'
 import WordScape from '../games/WordScape'
@@ -71,6 +72,9 @@ function Results({ level, result, onRetry }) {
   const next = levels.find((l) => l.id === level.id + 1)
   const { totalPoints, badges, perfectBadges } = useProgress()
   const isFinal = result.passed && !next
+  useEffect(() => {
+    if (result.passed) sfx.fanfare()
+  }, [result.passed])
   return (
     <div className={`results ${result.passed ? 'passed' : 'failed'}`}>
       {result.passed && <Confetti />}
