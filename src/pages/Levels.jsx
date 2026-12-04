@@ -1,5 +1,6 @@
 import { levels, PASS_PERCENT } from '../data/levels'
 import { useProgress } from '../context/ProgressContext'
+import Icon from '../components/Icon'
 
 export default function Levels() {
   const { studyDone, isLevelUnlocked, levelResults, totalPoints } = useProgress()
@@ -24,7 +25,10 @@ export default function Levels() {
           return (
             <div key={lvl.id} className={`level-card ${unlocked ? 'unlocked' : 'locked'} ${result?.passed ? 'passed' : ''}`}>
               <div className="level-icon">
-                {result?.passed ? (result.perfect ? '💯' : '⭐') : unlocked ? '🎮' : '🔒'}
+                <Icon
+                  name={result?.perfect ? 'spark' : result?.passed ? 'star' : unlocked ? 'play' : 'lock'}
+                  size={22}
+                />
               </div>
               <div className="level-info">
                 <h3>

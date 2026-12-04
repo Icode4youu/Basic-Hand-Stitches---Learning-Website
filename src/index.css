@@ -1141,3 +1141,30 @@ main.bare > * { animation: none; }
 @media (max-width: 720px) {
   .site-header nav { display: none; }
 }
+
+/* ---------- modern SVG icons ---------- */
+.ic { flex: 0 0 auto; vertical-align: middle; }
+.brand-icon { display: inline-flex; color: var(--accent); }
+.stat { display: inline-flex; align-items: center; gap: 4px; }
+.stat .ic { color: var(--accent); }
+
+/* hub card icons: colored tiles */
+.hub-card.blue .hub-icon { color: #3b5fe0; background: rgba(255, 255, 255, 0.85); }
+.hub-card.green .hub-icon { color: #2f9e5f; background: rgba(255, 255, 255, 0.85); }
+.hub-card.yellow .hub-icon { color: #c2901f; background: rgba(255, 255, 255, 0.85); }
+.hub-card.purple .hub-icon { color: #8a5cd0; background: rgba(255, 255, 255, 0.85); }
+.hub-arrow { margin-left: auto; color: rgba(0, 0, 0, 0.3); transition: transform 0.15s ease, color 0.15s; }
+.hub-card:hover .hub-arrow { transform: translateX(4px); color: var(--accent); }
+.hub-card { align-items: center; }
+
+/* level card icon tiles */
+.level-icon {
+  font-size: 1.8rem; width: 46px; height: 46px; flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px; background: var(--bg); color: var(--accent);
+}
+.level-card.passed .level-icon { color: var(--green); background: var(--green-soft); }
+.level-card.locked .level-icon { color: var(--muted); }
+
+/* bottom nav icon alignment */
+.bn-icon { display: flex; align-items: center; justify-content: center; }

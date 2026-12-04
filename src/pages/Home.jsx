@@ -2,15 +2,14 @@ import { useProgress } from '../context/ProgressContext'
 import { useAuth } from '../context/AuthContext'
 import { levels } from '../data/levels'
 import StitchIllustration from '../components/StitchIllustration'
+import Icon from '../components/Icon'
 
 const cards = [
-  { to: '#/study', icon: '📖', title: 'Learning Module', text: 'Lessons & demos', cls: 'blue' },
-  { to: '#/levels', icon: '🎮', title: 'Mini-Games', text: '10 challenge levels', cls: 'green' },
-  { to: '#/achievements', icon: '🏅', title: 'Achievements', text: 'Badges & rewards', cls: 'yellow' },
-  { to: '#/progress', icon: '📊', title: 'Progress', text: 'Your journey', cls: 'purple' },
+  { to: '#/study', icon: 'study', title: 'Learning Module', text: 'Lessons & demos', cls: 'blue' },
+  { to: '#/levels', icon: 'game', title: 'Mini-Games', text: '10 challenge levels', cls: 'green' },
+  { to: '#/achievements', icon: 'trophy', title: 'Achievements', text: 'Badges & rewards', cls: 'yellow' },
+  { to: '#/progress', icon: 'chart', title: 'Progress', text: 'Your journey', cls: 'purple' },
 ]
-
-const LEVEL_EMOJI = ['🔤', '🧩', '🪡', '🔍', '✍️', '⚖️', '🕵️', '🧵', '❓', '👑']
 
 function rankFor(stars) {
   if (stars >= 10) return { label: 'Stitch Master', icon: '🏆' }
@@ -70,11 +69,12 @@ export default function Home() {
           <section className="hub-grid compact">
             {cards.map((c) => (
               <a key={c.title} href={c.to} className={`hub-card ${c.cls}`}>
-                <span className="hub-icon">{c.icon}</span>
+                <span className="hub-icon"><Icon name={c.icon} size={22} /></span>
                 <div>
                   <strong>{c.title}</strong>
                   <p>{c.text}</p>
                 </div>
+                <Icon name="arrow" size={16} className="hub-arrow" />
               </a>
             ))}
           </section>
@@ -94,19 +94,19 @@ export default function Home() {
             <small className="side-label">Up next</small>
             {studyDone && next ? (
               <>
-                <strong>{LEVEL_EMOJI[next.id - 1]} Level {next.id}: {next.title}</strong>
+                <strong>Level {next.id}: {next.title}</strong>
                 <p>{next.description}</p>
                 <a className="btn primary small" href={`#/level/${next.id}`}>Play now</a>
               </>
             ) : studyDone && !next ? (
               <>
-                <strong>🏆 All levels mastered!</strong>
+                <strong><Icon name="trophy" size={15} /> All levels mastered!</strong>
                 <p>View your achievements</p>
                 <a className="btn primary small" href="#/achievements">Achievements</a>
               </>
             ) : (
               <>
-                <strong>📖 Learning Module</strong>
+                <strong><Icon name="study" size={15} /> Learning Module</strong>
                 <p>Finish reading to unlock Level 1.</p>
                 <a className="btn primary small" href="#/study">Study now</a>
               </>
@@ -158,7 +158,7 @@ export default function Home() {
           </div>
 
           <div className="side-card app-card">
-            <small className="side-label">📱 Get the app</small>
+            <small className="side-label"><Icon name="app" size={13} /> Get the app</small>
             <p>Open StitchQuest on your phone — scan the QR or install the Android app.</p>
             <div className="app-card-row">
               <img src="/qr-code.png" alt="QR code" className="qr-mini" />

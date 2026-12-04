@@ -9,6 +9,7 @@ import Achievements from './pages/Achievements'
 import ProgressTracker from './pages/ProgressTracker'
 import Landing from './pages/Landing'
 import ErrorBoundary from './components/ErrorBoundary'
+import Icon from './components/Icon'
 
 // Tiny hash router so the app works when opened from any static host.
 function parseHash() {
@@ -42,7 +43,7 @@ function Header() {
   return (
     <header className="site-header">
       <a className="brand" href="#/">
-        <span className="brand-icon">🪡</span>
+        <span className="brand-icon"><Icon name="scissors" size={20} /></span>
         <span>StitchQuest</span>
       </a>
       {user && (
@@ -57,9 +58,11 @@ function Header() {
         {user && (
           <>
             <span className="stat" title="Points">
-              ⭐ {totalPoints}<span className="pts-suffix"> pts</span>
+              <Icon name="star" size={14} /> {totalPoints}<span className="pts-suffix"> pts</span>
             </span>
-            <span className="stat" title="Levels passed">🏅 {stars}/10</span>
+            <span className="stat" title="Levels passed">
+              <Icon name="medal" size={14} /> {stars}/10
+            </span>
           </>
         )}
         {user ? (
@@ -92,10 +95,10 @@ function Header() {
 }
 
 const BOTTOM_TABS = [
-  { to: '#/', icon: '🏠', label: 'Home', match: (p) => !p[0] },
-  { to: '#/study', icon: '📖', label: 'Study', match: (p) => p[0] === 'study' },
-  { to: '#/levels', icon: '🎮', label: 'Games', match: (p) => p[0] === 'levels' || p[0] === 'level' },
-  { to: '#/achievements', icon: '🏅', label: 'Badges', match: (p) => p[0] === 'achievements' || p[0] === 'progress' },
+  { to: '#/', icon: 'home', label: 'Home', match: (p) => !p[0] },
+  { to: '#/study', icon: 'study', label: 'Study', match: (p) => p[0] === 'study' },
+  { to: '#/levels', icon: 'game', label: 'Games', match: (p) => p[0] === 'levels' || p[0] === 'level' },
+  { to: '#/achievements', icon: 'trophy', label: 'Badges', match: (p) => p[0] === 'achievements' || p[0] === 'progress' },
 ]
 
 function BottomNav() {
@@ -104,7 +107,7 @@ function BottomNav() {
     <nav className="bottom-nav">
       {BOTTOM_TABS.map((t) => (
         <a key={t.label} href={t.to} className={t.match(parts) ? 'active' : ''}>
-          <span className="bn-icon">{t.icon}</span>
+          <span className="bn-icon"><Icon name={t.icon} size={20} /></span>
           <span className="bn-label">{t.label}</span>
         </a>
       ))}
