@@ -1243,3 +1243,21 @@ main.bare > * { animation: none; }
 .confirm-modal h3 { margin: 0 0 6px; }
 .confirm-modal p { margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; }
 .confirm-actions { display: flex; gap: 10px; justify-content: center; }
+
+/* ---------- auth modal polish ---------- */
+.auth-overlay .landing-card { text-align: left; padding: 24px 24px 22px; }
+.auth-overlay .auth-tabs {
+  display: flex; background: var(--bg); border-radius: 12px; padding: 4px;
+  gap: 4px; margin-bottom: 16px;
+}
+.auth-overlay .auth-tab {
+  flex: 1; padding: 9px 0; font-size: 0.9rem; font-weight: 700;
+  border-radius: 9px; border: none; cursor: pointer;
+  background: transparent; color: var(--muted); font-family: inherit;
+}
+.auth-overlay .auth-tab.active { background: var(--accent); color: #fff; box-shadow: none; }
+.auth-overlay .google-btn { width: 100%; }
+.auth-overlay .login-guest { display: flex; flex-direction: column; gap: 10px; }
+.auth-overlay .quiz-input { width: 100%; box-sizing: border-box; }
+.auth-overlay .btn.ghost { width: 100%; }
+.auth-close { top: 10px; right: 12px; }
