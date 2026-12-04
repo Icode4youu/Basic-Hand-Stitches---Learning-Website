@@ -44,6 +44,8 @@ export function ProgressProvider({ storageKey = 'bhs-progress-guest', children }
   const cloudUserId = user && !user.guest && supabase ? user.id : null
   const cloudLoaded = useRef(false)
   const [state, setState] = useState(() => loadState(storageKey))
+  const [syncError, setSyncError] = useState(null)
+  const [lastSync, setLastSync] = useState(0)
 
   // Load cloud progress for signed-in users; merge in any guest progress
   // stored on this device so it migrates to the account on next save.
@@ -60,12 +62,20 @@ export function ProgressProvider({ storageKey = 'bhs-progress-guest', children }
         const guest = loadState('bhs-progress-guest')
         if (error) {
           console.warn('Cloud progress load failed:', error.message)
+          setSyncError(error.message)
           if (hasProgress(guest)) setState({ ...initialState, ...guest })
         } else {
           const cloud = data?.data || initialState
           const merged = hasProgress(guest) ? mergeProgress(cloud, guest) : cloud
           setState({ ...initialState, ...merged })
         }
+        cloudLoaded.current = true
+      })
+      .catch((err) => {
+        // Network-level failure: never block saves — mark sync as offline.
+        if (cancelled) return
+        console.warn('Cloud progress load threw:', err)
+        setSyncError(String(err?.message || err))
         cloudLoaded.current = true
       })
     return () => {
@@ -81,7 +91,17 @@ export function ProgressProvider({ storageKey = 'bhs-progress-guest', children }
         .from('progress')
         .upsert({ user_id: cloudUserId, data: state, updated_at: new Date().toISOString() })
         .then(({ error }) => {
-          if (error) console.warn('Cloud progress save failed:', error.message)
+          if (error) {
+            console.warn('Cloud progress save failed:', error.message)
+            setSyncError(error.message)
+          } else {
+            setSyncError(null)
+            setLastSync(Date.now())
+          }
+        })
+        .catch((err) => {
+          console.warn('Cloud progress save threw:', err)
+          setSyncError(String(err?.message || err))
         })
     }, 800)
     return () => clearTimeout(t)
@@ -145,6 +165,9 @@ export function ProgressProvider({ storageKey = 'bhs-progress-guest', children }
         stars,
         badges,
         perfectBadges,
+        cloudUserId,
+        syncError,
+        lastSync,
       }}
     >
       {children}

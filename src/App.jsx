@@ -31,7 +31,7 @@ function useHashRoute() {
 }
 
 function Header() {
-  const { totalPoints, stars } = useProgress()
+  const { totalPoints, stars, cloudUserId, syncError, lastSync } = useProgress()
   const { user, signOut } = useAuth()
   const [confirming, setConfirming] = useState(false)
 
@@ -66,6 +66,18 @@ function Header() {
             <span className="stat" title="Levels passed">
               <Icon name="medal" size={14} /> {stars}/10
             </span>
+            {cloudUserId && (
+              <span
+                className={`sync-dot ${syncError ? 'err' : lastSync ? 'ok' : ''}`}
+                title={
+                  syncError
+                    ? `Cloud save failed: ${syncError}`
+                    : lastSync
+                      ? 'Progress synced to cloud'
+                      : 'Syncing…'
+                }
+              />
+            )}
           </>
         )}
         {user ? (

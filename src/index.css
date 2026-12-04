@@ -1168,3 +1168,11 @@ main.bare > * { animation: none; }
 
 /* bottom nav icon alignment */
 .bn-icon { display: flex; align-items: center; justify-content: center; }
+
+/* cloud sync status dot */
+.sync-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #d9c9a3; flex: 0 0 auto;
+}
+.sync-dot.ok { background: var(--green); animation: pulseLow 2.4s ease-in-out infinite; }
+.sync-dot.err { background: #d96a5a; }
