@@ -47,6 +47,37 @@ export function ProgressProvider({ storageKey = 'bhs-progress-guest', children }
   const [syncError, setSyncError] = useState(null)
   const [lastSync, setLastSync] = useState(0)
 
+  const pushToCloud = useCallback(
+    (s) => {
+      if (!cloudUserId) return
+      const points = levels.reduce(
+        (sum, lvl) => sum + (s.levelResults[lvl.id] ? s.levelResults[lvl.id].correct * lvl.pointsPerCorrect : 0),
+        0
+      )
+      supabase
+        .from('progress')
+        .upsert({
+          user_id: cloudUserId,
+          data: { ...s, _name: user.name, _points: points },
+          updated_at: new Date().toISOString(),
+        })
+        .then(({ error }) => {
+          if (error) {
+            console.warn('Cloud progress save failed:', error.message)
+            setSyncError(error.message)
+          } else {
+            setSyncError(null)
+            setLastSync(Date.now())
+          }
+        })
+        .catch((err) => {
+          console.warn('Cloud progress save threw:', err)
+          setSyncError(String(err?.message || err))
+        })
+    },
+    [cloudUserId, user]
+  )
+
   // Load cloud progress for signed-in users; merge in any guest progress
   // stored on this device so it migrates to the account on next save.
   useEffect(() => {
@@ -67,7 +98,11 @@ export function ProgressProvider({ storageKey = 'bhs-progress-guest', children }
         } else {
           const cloud = data?.data || initialState
           const merged = hasProgress(guest) ? mergeProgress(cloud, guest) : cloud
-          setState({ ...initialState, ...merged })
+          const next = { ...initialState, ...merged }
+          setState(next)
+          // Re-push right away so leaderboard fields (_name/_points) get
+          // written even for progress saved before they existed.
+          pushToCloud(next)
         }
         cloudLoaded.current = true
       })
@@ -86,34 +121,9 @@ export function ProgressProvider({ storageKey = 'bhs-progress-guest', children }
   useEffect(() => {
     localStorage.setItem(storageKey, JSON.stringify(state))
     if (!cloudUserId || !cloudLoaded.current) return
-    const t = setTimeout(() => {
-      const points = levels.reduce(
-        (sum, lvl) => sum + (state.levelResults[lvl.id] ? state.levelResults[lvl.id].correct * lvl.pointsPerCorrect : 0),
-        0
-      )
-      supabase
-        .from('progress')
-        .upsert({
-          user_id: cloudUserId,
-          data: { ...state, _name: user.name, _points: points },
-          updated_at: new Date().toISOString(),
-        })
-        .then(({ error }) => {
-          if (error) {
-            console.warn('Cloud progress save failed:', error.message)
-            setSyncError(error.message)
-          } else {
-            setSyncError(null)
-            setLastSync(Date.now())
-          }
-        })
-        .catch((err) => {
-          console.warn('Cloud progress save threw:', err)
-          setSyncError(String(err?.message || err))
-        })
-    }, 800)
+    const t = setTimeout(() => pushToCloud(state), 800)
     return () => clearTimeout(t)
-  }, [storageKey, state, cloudUserId])
+  }, [storageKey, state, cloudUserId, pushToCloud])
 
   const recordLevelResult = useCallback((levelId, correct, total) => {
     const percent = total === 0 ? 0 : Math.round((correct / total) * 100)
