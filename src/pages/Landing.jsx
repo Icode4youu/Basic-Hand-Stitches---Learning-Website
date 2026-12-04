@@ -36,25 +36,37 @@ export default function Landing() {
 
   return (
     <div className="landing">
-      <section className="hero-banner">
-        <div className="hero-inner">
-          <div className="hero-banner-top">
-            <span className="hero-kicker">🪡 STITCH QUEST</span>
-          </div>
-          <h1>Become a Stitch Master!</h1>
-          <p>
-            Learn the five basic hand stitches, play 10 levels of fun challenges, and collect
-            badges as you master each stitch.
+      <section className="lp-hero">
+        <div className="lp-left">
+          <span className="lp-pill">🪡 STITCH QUEST</span>
+          <h1>
+            Become a<br />
+            <span className="lp-accent">Stitch Master!</span>
+          </h1>
+          <p className="lp-sub">
+            Learn the five basic hand stitches, beat 10 timed challenge levels, and collect
+            badges as you go.
           </p>
+          <div className="lp-points">
+            <span className="lp-point">📖 Learn</span>
+            <span className="lp-point">🎮 Play</span>
+            <span className="lp-point">🏅 Earn badges</span>
+          </div>
+          <div className="lp-stitches">
+            <StitchIllustration type="running" />
+            <StitchIllustration type="backstitch" />
+            <StitchIllustration type="basting" />
+            <StitchIllustration type="blanket" />
+            <StitchIllustration type="slip" />
+          </div>
         </div>
-        <div className="hero-floats" aria-hidden="true">
-          <div className="hero-float f1"><StitchIllustration type="running" label={false} /></div>
-          <div className="hero-float f2"><StitchIllustration type="backstitch" label={false} /></div>
-          <div className="hero-float f3"><StitchIllustration type="slip" label={false} /></div>
-        </div>
-      </section>
 
-      <section className="landing-body">
+        <div className="lp-floats" aria-hidden="true">
+          <span className="lp-float e1">🪡</span>
+          <span className="lp-float e2">🧵</span>
+          <span className="lp-float e3">✂️</span>
+        </div>
+
         <div className="landing-card">
           <div className="auth-tabs">
             <button
@@ -141,20 +153,6 @@ export default function Landing() {
           <button className="btn ghost" onClick={() => signInAsGuest('Guest')} disabled={busy}>
             Continue as guest
           </button>
-          <p className="muted login-note">Guest progress is saved on this device only.</p>
-        </div>
-
-        <div className="landing-features">
-          <div className="landing-stitches">
-            <StitchIllustration type="running" label={false} />
-            <StitchIllustration type="backstitch" label={false} />
-          </div>
-          <ul className="feature-list">
-            <li>📖 <strong>Learn</strong> — study guide on tools and the 5 basic stitches</li>
-            <li>🎮 <strong>Play</strong> — 10 gamified challenge levels that unlock as you pass</li>
-            <li>🏅 <strong>Earn</strong> — points, stars, and badges for every level mastered</li>
-            <li>📊 <strong>Track</strong> — watch your progress grow from beginner to Stitch Master</li>
-          </ul>
         </div>
       </section>
 
