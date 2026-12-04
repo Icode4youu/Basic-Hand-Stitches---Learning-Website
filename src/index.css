@@ -1109,3 +1109,15 @@ main.bare > * { animation: none; }
   .sfx-btn { display: none; }
   .header-stats { flex-wrap: nowrap; }
 }
+
+/* keep header stats on one row on mobile */
+@media (max-width: 720px) {
+  .header-stats { flex-wrap: nowrap; gap: 6px; }
+  .header-stats .stat { padding: 3px 8px; font-size: 0.75rem; white-space: nowrap; }
+  .user-chip { padding: 2px 6px 2px 2px; }
+  .user-chip .avatar { width: 22px; height: 22px; font-size: 0.7rem; }
+}
+@media (max-width: 420px) {
+  .stat.star::after { content: ''; }
+  .header-stats .stat b { font-size: 0.75rem; }
+}

@@ -9,7 +9,6 @@ import Achievements from './pages/Achievements'
 import ProgressTracker from './pages/ProgressTracker'
 import Landing from './pages/Landing'
 import ErrorBoundary from './components/ErrorBoundary'
-import { isMuted, setMuted as setSfxMuted } from './lib/sfx'
 
 // Tiny hash router so the app works when opened from any static host.
 function parseHash() {
@@ -31,7 +30,6 @@ function Header() {
   const { totalPoints, stars } = useProgress()
   const { user, signOut } = useAuth()
   const [confirming, setConfirming] = useState(false)
-  const [muted, setMuted] = useState(isMuted)
 
   function handleSignOut() {
     if (!confirming) {
@@ -56,17 +54,6 @@ function Header() {
         </nav>
       )}
       <div className="header-stats">
-        <button
-          className="stat sfx-btn"
-          onClick={() => {
-            const m = !muted
-            setSfxMuted(m)
-            setMuted(m)
-          }}
-          title={muted ? 'Unmute sounds' : 'Mute sounds'}
-        >
-          {muted ? '🔇' : '🔊'}
-        </button>
         {user && (
           <>
             <span className="stat" title="Points">⭐ {totalPoints} pts</span>
