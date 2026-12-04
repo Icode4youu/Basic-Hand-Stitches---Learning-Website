@@ -157,6 +157,35 @@ export default function Landing() {
           </ul>
         </div>
       </section>
+
+      <section className="get-app">
+        <div className="get-app-text">
+          <span className="hero-kicker">📱 MOBILE APP</span>
+          <h2>Access StitchQuest on your Smartphone</h2>
+          <p>
+            Scan the QR code to open the site instantly in your phone browser — or download the
+            Android app for a seamless full-screen experience.
+          </p>
+          <div className="get-app-actions">
+            <a className="btn light" href="/stitchquest.apk" download="StitchQuest.apk">
+              📥 Download App (Android APK)
+            </a>
+            <a className="btn outline" href="/qr-code.png" target="_blank" rel="noreferrer">
+              ⬛ Show QR Code
+            </a>
+          </div>
+          <div className="get-app-badges">
+            <span>✅ Android Chrome Ready</span>
+            <span>✅ iOS Safari Ready</span>
+            <span>⚡ No App Store Needed</span>
+          </div>
+        </div>
+        <div className="qr-card">
+          <p>Scan to open on mobile</p>
+          <img src="/qr-code.png" alt="QR code for the StitchQuest website" />
+          <code>basic-hand-stitches-learning-website.onrender.com</code>
+        </div>
+      </section>
     </div>
   )
 }

@@ -146,6 +146,17 @@ export default function Home() {
               <p className="side-empty">No badges yet — pass a level to earn your first! 🏅</p>
             )}
           </div>
+
+          <div className="side-card app-card">
+            <small className="side-label">📱 Get the app</small>
+            <p>Open StitchQuest on your phone — scan the QR or install the Android app.</p>
+            <div className="app-card-row">
+              <img src="/qr-code.png" alt="QR code" className="qr-mini" />
+              <a className="btn primary small" href="/stitchquest.apk" download="StitchQuest.apk">
+                📥 Download APK
+              </a>
+            </div>
+          </div>
         </aside>
       </div>
     </div>
