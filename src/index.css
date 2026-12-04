@@ -1126,3 +1126,13 @@ main.bare > * { animation: none; }
 @media (max-width: 720px) {
   .pts-suffix { display: none; }
 }
+
+/* uniform chip heights + vertical alignment in header */
+.header-stats { align-items: center; }
+@media (max-width: 720px) {
+  .header-stats .stat,
+  .header-stats .user-chip {
+    height: 30px; display: inline-flex; align-items: center;
+    padding-top: 0; padding-bottom: 0;
+  }
+}
