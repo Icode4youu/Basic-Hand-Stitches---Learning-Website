@@ -76,7 +76,14 @@ function Header() {
               {confirming ? 'Sure?' : '⏻'}
             </button>
           </span>
-        ) : null}
+        ) : (
+          <button
+            className="stat signin-link"
+            onClick={() => window.dispatchEvent(new Event('stitch-open-auth'))}
+          >
+            Sign in
+          </button>
+        )}
       </div>
     </header>
   )

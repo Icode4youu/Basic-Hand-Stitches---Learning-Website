@@ -913,3 +913,55 @@ main.bare > * { animation: none; }
   .lp-stitch-grid { grid-template-columns: repeat(2, 1fr); }
   .lp-cta { padding: 48px 18px; }
 }
+
+/* ---------- landing: CTA + animated headline ---------- */
+.lp-cta-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.btn.big { padding: 13px 30px; font-size: 1.05rem; }
+.lp-text-btn {
+  background: none; border: none; cursor: pointer; padding: 0;
+  color: #cfdcec; font-size: 0.9rem; font-family: inherit; font-weight: 600;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.4); padding-bottom: 2px;
+}
+.lp-text-btn:hover { color: #ffd98a; border-bottom-color: #ffd98a; }
+
+/* animated gradient text on the headline */
+.lp-accent {
+  background: linear-gradient(90deg, #ffd98a, #f7b8a2, #ffd98a, #ffe9c0);
+  background-size: 300% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 5s linear infinite;
+}
+@keyframes shine { to { background-position: 300% center; } }
+
+/* ---------- scroll reveal ---------- */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal.visible .lp-feature, .reveal.visible .lp-level, .reveal.visible .lp-step, .reveal.visible .lp-stitch-card {
+  animation: fadeUp 0.5s ease both;
+}
+.reveal.visible .lp-feature:nth-child(1), .reveal.visible .lp-level:nth-child(odd), .reveal.visible .lp-step:nth-child(1), .reveal.visible .lp-stitch-card:nth-child(1) { animation-delay: 0.05s; }
+.reveal.visible .lp-feature:nth-child(2), .reveal.visible .lp-step:nth-child(2), .reveal.visible .lp-stitch-card:nth-child(2) { animation-delay: 0.12s; }
+.reveal.visible .lp-feature:nth-child(3), .reveal.visible .lp-step:nth-child(3), .reveal.visible .lp-stitch-card:nth-child(3) { animation-delay: 0.19s; }
+.reveal.visible .lp-feature:nth-child(4), .reveal.visible .lp-step:nth-child(4), .reveal.visible .lp-stitch-card:nth-child(4) { animation-delay: 0.26s; }
+.reveal.visible .lp-stitch-card:nth-child(5) { animation-delay: 0.33s; }
+
+/* ---------- auth modal ---------- */
+.auth-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(20, 28, 44, 0.55); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  animation: overlayIn 0.25s ease both;
+}
+@keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+.auth-overlay .landing-card {
+  position: relative; margin: 0; max-width: 420px; width: 100%;
+  animation: popIn 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+  max-height: 90vh; overflow-y: auto;
+}
+.auth-close {
+  position: absolute; top: 12px; right: 14px; z-index: 2;
+  width: 30px; height: 30px; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--bg); color: var(--muted); font-size: 1.15rem; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+.auth-close:hover { background: var(--accent); color: #fff; }

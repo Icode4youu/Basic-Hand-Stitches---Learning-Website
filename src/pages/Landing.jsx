@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { supabaseConfigured } from '../config'
 import { levels } from '../data/levels'
@@ -44,8 +44,23 @@ const STEPS = [
   { n: 4, t: 'Become a master', d: 'Collect all 10 badges and perfect-score bonuses to earn the Stitch Master title.' },
 ]
 
+// Adds .visible to .reveal elements when they enter the viewport.
+function useScrollReveal(deps = []) {
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal')
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('visible')),
+      { threshold: 0.15 }
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps)
+}
+
 export default function Landing() {
   const { user, signInWithGoogle, signInWithEmail, signUpWithEmail, signInAsGuest } = useAuth()
+  const [authOpen, setAuthOpen] = useState(false)
   const [mode, setMode] = useState('login') // 'login' | 'register'
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -53,10 +68,30 @@ export default function Landing() {
   const [error, setError] = useState(null)
   const [notice, setNotice] = useState(null)
   const [busy, setBusy] = useState(false)
+  const cardRef = useRef(null)
+
+  const openAuth = useCallback(() => setAuthOpen(true), [])
+  const closeAuth = useCallback(() => setAuthOpen(false), [])
+
+  useScrollReveal([authOpen])
 
   useEffect(() => {
     if (user) window.location.hash = '#/'
   }, [user])
+
+  // Header "Sign in" button can ask us to open the modal.
+  useEffect(() => {
+    const onOpen = () => openAuth()
+    window.addEventListener('stitch-open-auth', onOpen)
+    return () => window.removeEventListener('stitch-open-auth', onOpen)
+  }, [openAuth])
+
+  // Escape key closes the modal.
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && closeAuth()
+    if (authOpen) window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [authOpen, closeAuth])
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -75,7 +110,10 @@ export default function Landing() {
     }
   }
 
-  const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
+  const scrollTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    setTimeout(openAuth, 500)
+  }
 
   return (
     <div className="landing">
@@ -102,9 +140,154 @@ export default function Landing() {
               <span className="lp-point">🎮 10 mini-games</span>
               <span className="lp-point">🏅 Badges & points</span>
             </div>
+            <div className="lp-cta-row">
+              <button className="btn light big" onClick={openAuth}>
+                🚀 Start your journey
+              </button>
+              <button className="lp-text-btn" onClick={openAuth}>
+                Already have an account? Sign in
+              </button>
+            </div>
           </div>
+        </div>
+      </section>
 
-          <div className="landing-card">
+      {/* ---------- FEATURES ---------- */}
+      <section className="lp-section reveal">
+        <div className="lp-inner">
+          <span className="lp-sec-kicker">Why you'll love it</span>
+          <h2 className="lp-sec-title">Learning that feels like a game</h2>
+          <p className="lp-sec-sub">
+            No boring lectures — just quick reads, timed mini-games, and rewards that keep you
+            coming back.
+          </p>
+          <div className="lp-feature-grid">
+            {FEATURES.map((f) => (
+              <div key={f.title} className="lp-feature">
+                <span className="lp-feature-icon">{f.icon}</span>
+                <strong>{f.title}</strong>
+                <p>{f.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- LEVELS ---------- */}
+      <section className="lp-section alt reveal">
+        <div className="lp-inner">
+          <span className="lp-sec-kicker">The challenge</span>
+          <h2 className="lp-sec-title">10 levels, one master</h2>
+          <p className="lp-sec-sub">
+            Each level is a different kind of game. Pass one to unlock the next — can you beat
+            the Final Boss?
+          </p>
+          <div className="lp-level-grid">
+            {levels.map((l) => (
+              <div key={l.id} className="lp-level">
+                <span className="lp-level-emoji">{LEVEL_EMOJI[l.id - 1]}</span>
+                <div>
+                  <small>Level {l.id}</small>
+                  <strong>{l.title}</strong>
+                </div>
+                <span className="lp-level-badge">🏅 {l.badge}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- STITCHES ---------- */}
+      <section className="lp-section reveal">
+        <div className="lp-inner">
+          <span className="lp-sec-kicker">What you'll master</span>
+          <h2 className="lp-sec-title">The five basic hand stitches</h2>
+          <p className="lp-sec-sub">
+            Every sewist starts here. Learn what each stitch looks like, when to use it, and how
+            to spot the difference.
+          </p>
+          <div className="lp-stitch-grid">
+            {STITCH_INFO.map((s) => (
+              <div key={s.type} className="lp-stitch-card">
+                <StitchIllustration type={s.type} label={false} />
+                <strong>{s.name}</strong>
+                <p>{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- HOW IT WORKS ---------- */}
+      <section className="lp-section alt reveal">
+        <div className="lp-inner">
+          <span className="lp-sec-kicker">Getting started</span>
+          <h2 className="lp-sec-title">How it works</h2>
+          <div className="lp-steps">
+            {STEPS.map((s) => (
+              <div key={s.n} className="lp-step">
+                <span className="lp-step-num">{s.n}</span>
+                <div>
+                  <strong>{s.t}</strong>
+                  <p>{s.d}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- GET THE APP ---------- */}
+      <section className="get-app reveal">
+        <div className="get-app-text">
+          <span className="hero-kicker">📱 MOBILE APP</span>
+          <h2>Access StitchQuest on your Smartphone</h2>
+          <p>
+            Scan the QR code to open the site instantly in your phone browser — or download the
+            Android app for a seamless full-screen experience.
+          </p>
+          <div className="get-app-actions">
+            <a className="btn light" href="/stitchquest.apk" download="StitchQuest.apk">
+              📥 Download App (Android APK)
+            </a>
+            <a className="btn outline" href="/qr-code.png" target="_blank" rel="noreferrer">
+              ⬛ Show QR Code
+            </a>
+          </div>
+          <div className="get-app-badges">
+            <span>✅ Android Chrome Ready</span>
+            <span>✅ iOS Safari Ready</span>
+            <span>⚡ No App Store Needed</span>
+          </div>
+        </div>
+        <div className="qr-card">
+          <p>Scan to open on mobile</p>
+          <img src="/qr-code.png" alt="QR code for the StitchQuest website" />
+          <code>basic-hand-stitches-learning-website.onrender.com</code>
+        </div>
+      </section>
+
+      {/* ---------- FINAL CTA ---------- */}
+      <section className="lp-cta">
+        <h2>Ready to become a Stitch Master?</h2>
+        <p>Join now — it's free, and Level 1 is only a study guide away.</p>
+        <button className="btn light" onClick={scrollTop}>
+          🚀 Start your journey
+        </button>
+      </section>
+
+      {/* ---------- AUTH MODAL ---------- */}
+      {authOpen && (
+        <div
+          className="auth-overlay"
+          onClick={(e) => {
+            if (!cardRef.current?.contains(e.target)) closeAuth()
+          }}
+        >
+          <div className="landing-card" ref={cardRef}>
+            <button className="auth-close" onClick={closeAuth} aria-label="Close">
+              ×
+            </button>
             <div className="auth-tabs">
               <button
                 className={`auth-tab ${mode === 'login' ? 'active' : ''}`}
@@ -192,131 +375,7 @@ export default function Landing() {
             </button>
           </div>
         </div>
-      </section>
-
-      {/* ---------- FEATURES ---------- */}
-      <section className="lp-section">
-        <div className="lp-inner">
-          <span className="lp-sec-kicker">Why you'll love it</span>
-          <h2 className="lp-sec-title">Learning that feels like a game</h2>
-          <p className="lp-sec-sub">
-            No boring lectures — just quick reads, timed mini-games, and rewards that keep you
-            coming back.
-          </p>
-          <div className="lp-feature-grid">
-            {FEATURES.map((f) => (
-              <div key={f.title} className="lp-feature">
-                <span className="lp-feature-icon">{f.icon}</span>
-                <strong>{f.title}</strong>
-                <p>{f.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- LEVELS ---------- */}
-      <section className="lp-section alt">
-        <div className="lp-inner">
-          <span className="lp-sec-kicker">The challenge</span>
-          <h2 className="lp-sec-title">10 levels, one master</h2>
-          <p className="lp-sec-sub">
-            Each level is a different kind of game. Pass one to unlock the next — can you beat
-            the Final Boss?
-          </p>
-          <div className="lp-level-grid">
-            {levels.map((l) => (
-              <div key={l.id} className="lp-level">
-                <span className="lp-level-emoji">{LEVEL_EMOJI[l.id - 1]}</span>
-                <div>
-                  <small>Level {l.id}</small>
-                  <strong>{l.title}</strong>
-                </div>
-                <span className="lp-level-badge">🏅 {l.badge}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- STITCHES ---------- */}
-      <section className="lp-section">
-        <div className="lp-inner">
-          <span className="lp-sec-kicker">What you'll master</span>
-          <h2 className="lp-sec-title">The five basic hand stitches</h2>
-          <p className="lp-sec-sub">
-            Every sewist starts here. Learn what each stitch looks like, when to use it, and how
-            to spot the difference.
-          </p>
-          <div className="lp-stitch-grid">
-            {STITCH_INFO.map((s) => (
-              <div key={s.type} className="lp-stitch-card">
-                <StitchIllustration type={s.type} label={false} />
-                <strong>{s.name}</strong>
-                <p>{s.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- HOW IT WORKS ---------- */}
-      <section className="lp-section alt">
-        <div className="lp-inner">
-          <span className="lp-sec-kicker">Getting started</span>
-          <h2 className="lp-sec-title">How it works</h2>
-          <div className="lp-steps">
-            {STEPS.map((s) => (
-              <div key={s.n} className="lp-step">
-                <span className="lp-step-num">{s.n}</span>
-                <div>
-                  <strong>{s.t}</strong>
-                  <p>{s.d}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- GET THE APP ---------- */}
-      <section className="get-app">
-        <div className="get-app-text">
-          <span className="hero-kicker">📱 MOBILE APP</span>
-          <h2>Access StitchQuest on your Smartphone</h2>
-          <p>
-            Scan the QR code to open the site instantly in your phone browser — or download the
-            Android app for a seamless full-screen experience.
-          </p>
-          <div className="get-app-actions">
-            <a className="btn light" href="/stitchquest.apk" download="StitchQuest.apk">
-              📥 Download App (Android APK)
-            </a>
-            <a className="btn outline" href="/qr-code.png" target="_blank" rel="noreferrer">
-              ⬛ Show QR Code
-            </a>
-          </div>
-          <div className="get-app-badges">
-            <span>✅ Android Chrome Ready</span>
-            <span>✅ iOS Safari Ready</span>
-            <span>⚡ No App Store Needed</span>
-          </div>
-        </div>
-        <div className="qr-card">
-          <p>Scan to open on mobile</p>
-          <img src="/qr-code.png" alt="QR code for the StitchQuest website" />
-          <code>basic-hand-stitches-learning-website.onrender.com</code>
-        </div>
-      </section>
-
-      {/* ---------- FINAL CTA ---------- */}
-      <section className="lp-cta">
-        <h2>Ready to become a Stitch Master?</h2>
-        <p>Join now — it's free, and Level 1 is only a study guide away.</p>
-        <button className="btn light" onClick={scrollTop}>
-          ⬆ Start your journey
-        </button>
-      </section>
+      )}
     </div>
   )
 }
