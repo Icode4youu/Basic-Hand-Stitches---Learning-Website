@@ -12,8 +12,8 @@
 //   3. Authentication → URL Configuration → add your site URL
 //      (e.g. http://127.0.0.1:5173 and your deployed domain) to
 //      "Site URL" / "Redirect URLs".
-export const SUPABASE_URL = 'YOUR_SUPABASE_URL'
-export const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY'
+export const SUPABASE_URL = 'https://fxplglqzhptixisebken.supabase.co'
+export const SUPABASE_ANON_KEY = 'sb_publishable__O3lQlyfp4kCzM5NR0pjGA_kPMGlnZf'
 
 export const supabaseConfigured =
   SUPABASE_URL.startsWith('https://') && !SUPABASE_ANON_KEY.startsWith('YOUR_')
