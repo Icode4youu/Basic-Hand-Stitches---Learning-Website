@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { ProgressProvider, useProgress } from './context/ProgressContext'
+import { AuthProvider, useAuth } from './context/AuthContext'
 import Home from './pages/Home'
 import StudyGuide from './pages/StudyGuide'
 import Levels from './pages/Levels'
 import LevelPlay from './pages/LevelPlay'
 import Achievements from './pages/Achievements'
 import ProgressTracker from './pages/ProgressTracker'
+import Login from './pages/Login'
 import ErrorBoundary from './components/ErrorBoundary'
 
 // Tiny hash router so the app works when opened from any static host.
@@ -26,6 +28,7 @@ function useHashRoute() {
 
 function Header() {
   const { totalPoints, stars } = useProgress()
+  const { user, signOut } = useAuth()
   return (
     <header className="site-header">
       <a className="brand" href="#/">
@@ -41,6 +44,19 @@ function Header() {
       <div className="header-stats">
         <span className="stat" title="Points">⭐ {totalPoints} pts</span>
         <span className="stat" title="Levels passed">🏅 {stars}/10</span>
+        {user ? (
+          <span className="user-chip" title={user.email || 'Guest'}>
+            {user.picture ? (
+              <img src={user.picture} alt="" className="user-avatar" referrerPolicy="no-referrer" />
+            ) : (
+              <span className="user-avatar guest">{user.name?.[0]?.toUpperCase() ?? 'G'}</span>
+            )}
+            <span className="user-name">{user.name?.split(' ')[0]}</span>
+            <button className="signout-btn" onClick={signOut} title="Sign out">⏻</button>
+          </span>
+        ) : (
+          <a className="stat signin-link" href="#/login">Sign in</a>
+        )}
       </div>
     </header>
   )
@@ -56,6 +72,7 @@ function Routed() {
   else if (parts[0] === 'level') content = <LevelPlay key={parts[1]} id={parts[1]} />
   else if (parts[0] === 'achievements') content = <Achievements />
   else if (parts[0] === 'progress') content = <ProgressTracker />
+  else if (parts[0] === 'login') content = <Login />
   else content = <Home />
 
   return (
@@ -71,10 +88,21 @@ function Routed() {
   )
 }
 
-export default function App() {
+// Progress is stored per signed-in user; remount the provider when the user changes.
+function Shell() {
+  const { user } = useAuth()
+  const storageKey = user ? `bhs-progress-${user.email || user.id}` : 'bhs-progress-guest'
   return (
-    <ProgressProvider>
+    <ProgressProvider key={storageKey} storageKey={storageKey}>
       <Routed />
     </ProgressProvider>
+  )
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <Shell />
+    </AuthProvider>
   )
 }

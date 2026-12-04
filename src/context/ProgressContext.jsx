@@ -1,16 +1,14 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react'
 import { levels, PASS_PERCENT } from '../data/levels'
 
-const STORAGE_KEY = 'bhs-progress-v1'
-
 const initialState = {
   studyDone: false,
   levelResults: {}, // { levelId: { correct, total, percent, passed, perfect } }
 }
 
-function loadState() {
+function loadState(key) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(key)
     if (raw) return { ...initialState, ...JSON.parse(raw) }
   } catch {
     // corrupted storage – start fresh
@@ -20,12 +18,13 @@ function loadState() {
 
 const ProgressContext = createContext(null)
 
-export function ProgressProvider({ children }) {
-  const [state, setState] = useState(loadState)
+// storageKey is per-user, so each signed-in account keeps its own progress.
+export function ProgressProvider({ storageKey = 'bhs-progress-guest', children }) {
+  const [state, setState] = useState(() => loadState(storageKey))
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
-  }, [state])
+    localStorage.setItem(storageKey, JSON.stringify(state))
+  }, [storageKey, state])
 
   const recordLevelResult = useCallback((levelId, correct, total) => {
     const percent = total === 0 ? 0 : Math.round((correct / total) * 100)
@@ -47,8 +46,8 @@ export function ProgressProvider({ children }) {
 
   const resetProgress = useCallback(() => {
     setState(initialState)
-    localStorage.removeItem(STORAGE_KEY)
-  }, [])
+    localStorage.removeItem(storageKey)
+  }, [storageKey])
 
   const completeStudy = useCallback(() => {
     setState((s) => ({ ...s, studyDone: true }))
