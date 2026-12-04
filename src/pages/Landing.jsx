@@ -1,15 +1,38 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext'
-import GoogleButton from '../components/GoogleButton'
+import { supabaseConfigured } from '../config'
 import StitchIllustration from '../components/StitchIllustration'
 
 export default function Landing() {
-  const { user, signInAsGuest } = useAuth()
+  const { user, signInWithGoogle, signInWithEmail, signUpWithEmail, signInAsGuest } = useAuth()
+  const [mode, setMode] = useState('login') // 'login' | 'register'
   const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState(null)
+  const [notice, setNotice] = useState(null)
+  const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     if (user) window.location.hash = '#/'
   }, [user])
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    setBusy(true)
+    setError(null)
+    setNotice(null)
+    const res =
+      mode === 'login'
+        ? await signInWithEmail(email.trim(), password)
+        : await signUpWithEmail(name.trim(), email.trim(), password)
+    setBusy(false)
+    if (res.error) {
+      setError(res.error)
+    } else if (mode === 'register') {
+      setNotice('Account created! If email confirmation is enabled, check your inbox — otherwise you are now signed in.')
+    }
+  }
 
   return (
     <div className="landing">
@@ -28,40 +51,92 @@ export default function Landing() {
 
       <section className="landing-body">
         <div className="landing-card">
-          <h2>Sign in to start playing</h2>
-          <p className="page-sub">
-            Your points, badges, and level progress are saved to your account.
-          </p>
-
-          <div className="login-google">
-            <GoogleButton />
+          <div className="auth-tabs">
+            <button
+              className={`auth-tab ${mode === 'login' ? 'active' : ''}`}
+              onClick={() => { setMode('login'); setError(null); setNotice(null) }}
+            >
+              Sign in
+            </button>
+            <button
+              className={`auth-tab ${mode === 'register' ? 'active' : ''}`}
+              onClick={() => { setMode('register'); setError(null); setNotice(null) }}
+            >
+              Register
+            </button>
           </div>
+
+          <button
+            className="btn google-btn"
+            onClick={async () => {
+              setBusy(true)
+              setError(null)
+              const res = await signInWithGoogle()
+              if (res.error) { setError(res.error); setBusy(false) }
+            }}
+            disabled={busy || !supabaseConfigured}
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.8z"/>
+              <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.3 1.2-3.3 0-6-2.2-7-5.3l-3.9 3C3 20.5 7.2 24 12 24z"/>
+              <path fill="#FBBC05" d="M5 14.1c-.3-.8-.4-1.4-.4-2.1s.1-1.4.4-2.1l-3.9-3C.4 8.3 0 10.1 0 12s.4 3.7 1 5.1l4-3z"/>
+              <path fill="#EA4335" d="M12 4.7c1.8 0 3.3.6 4.5 1.8l3.4-3.3C17.9 1.1 15.2 0 12 0 7.2 0 3 3.5 1 8l4 3.1c1-3.1 3.7-6.4 7-6.4z"/>
+            </svg>
+            Continue with Google
+          </button>
+          {!supabaseConfigured && (
+            <p className="google-missing">
+              ⚙️ Supabase is not configured yet — add your project URL and anon key in{' '}
+              <code>src/config.js</code>.
+            </p>
+          )}
 
           <div className="login-divider">
-            <span>or register with your name</span>
+            <span>{mode === 'login' ? 'or sign in with email' : 'or register with email'}</span>
           </div>
 
-          <form
-            className="login-guest"
-            onSubmit={(e) => {
-              e.preventDefault()
-              signInAsGuest(name.trim())
-            }}
-          >
+          <form className="login-guest" onSubmit={handleSubmit}>
+            {mode === 'register' && (
+              <input
+                className="quiz-input"
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Full name"
+                required
+              />
+            )}
             <input
               className="quiz-input"
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Enter your name"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Email address"
+              required
             />
-            <button className="btn primary" type="submit" disabled={!name.trim()}>
-              Continue
+            <input
+              className="quiz-input"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Password (min. 6 characters)"
+              minLength={6}
+              required
+            />
+            {error && <p className="auth-error">{error}</p>}
+            {notice && <p className="auth-notice">{notice}</p>}
+            <button className="btn primary" type="submit" disabled={busy || !supabaseConfigured}>
+              {busy ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}
             </button>
           </form>
-          <p className="muted login-note">
-            Guest progress is saved on this device only.
-          </p>
+
+          <div className="login-divider">
+            <span>or</span>
+          </div>
+          <button className="btn ghost" onClick={() => signInAsGuest('Guest')} disabled={busy}>
+            Continue as guest
+          </button>
+          <p className="muted login-note">Guest progress is saved on this device only.</p>
         </div>
 
         <div className="landing-features">
