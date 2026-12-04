@@ -66,6 +66,7 @@ export default function Landing() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPass, setShowPass] = useState(false)
   const [error, setError] = useState(null)
   const [notice, setNotice] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -399,15 +400,25 @@ export default function Landing() {
                 placeholder="Email address"
                 required
               />
-              <input
-                className="quiz-input"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Password (min. 6 characters)"
-                minLength={6}
-                required
-              />
+              <div className="pass-wrap">
+                <input
+                  className="quiz-input"
+                  type={showPass ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Password (min. 6 characters)"
+                  minLength={6}
+                  required
+                />
+                <button
+                  type="button"
+                  className="pass-eye"
+                  onClick={() => setShowPass((s) => !s)}
+                  aria-label={showPass ? 'Hide password' : 'Show password'}
+                >
+                  {showPass ? '🙈' : '👁'}
+                </button>
+              </div>
               {error && <p className="auth-error">{error}</p>}
               {notice && <p className="auth-notice">{notice}</p>}
               <button className="btn primary" type="submit" disabled={busy || !supabaseConfigured}>

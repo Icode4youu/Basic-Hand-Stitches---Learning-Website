@@ -1184,3 +1184,13 @@ main.bare > * { animation: none; }
 @media (max-width: 720px) {
   .match-card select { font-size: 0.8rem; padding: 8px 6px; }
 }
+
+/* password show/hide toggle */
+.pass-wrap { position: relative; }
+.pass-wrap .quiz-input { width: 100%; padding-right: 42px; }
+.pass-eye {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; font-size: 1rem;
+  padding: 4px; line-height: 1; opacity: 0.65;
+}
+.pass-eye:hover { opacity: 1; }
