@@ -1136,3 +1136,8 @@ main.bare > * { animation: none; }
     padding-top: 0; padding-bottom: 0;
   }
 }
+
+/* hide top nav on mobile — bottom nav covers it */
+@media (max-width: 720px) {
+  .site-header nav { display: none; }
+}
