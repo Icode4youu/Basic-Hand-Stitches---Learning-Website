@@ -7,7 +7,7 @@ import Levels from './pages/Levels'
 import LevelPlay from './pages/LevelPlay'
 import Achievements from './pages/Achievements'
 import ProgressTracker from './pages/ProgressTracker'
-import Login from './pages/Login'
+import Landing from './pages/Landing'
 import ErrorBoundary from './components/ErrorBoundary'
 
 // Tiny hash router so the app works when opened from any static host.
@@ -35,15 +35,21 @@ function Header() {
         <span className="brand-icon">🪡</span>
         <span>StitchQuest</span>
       </a>
-      <nav>
-        <a href="#/">Home</a>
-        <a href="#/study">Learning Module</a>
-        <a href="#/levels">Mini-Games</a>
-        <a href="#/achievements">Achievements</a>
-      </nav>
+      {user && (
+        <nav>
+          <a href="#/">Home</a>
+          <a href="#/study">Learning Module</a>
+          <a href="#/levels">Mini-Games</a>
+          <a href="#/achievements">Achievements</a>
+        </nav>
+      )}
       <div className="header-stats">
-        <span className="stat" title="Points">⭐ {totalPoints} pts</span>
-        <span className="stat" title="Levels passed">🏅 {stars}/10</span>
+        {user && (
+          <>
+            <span className="stat" title="Points">⭐ {totalPoints} pts</span>
+            <span className="stat" title="Levels passed">🏅 {stars}/10</span>
+          </>
+        )}
         {user ? (
           <span className="user-chip" title={user.email || 'Guest'}>
             {user.picture ? (
@@ -54,9 +60,7 @@ function Header() {
             <span className="user-name">{user.name?.split(' ')[0]}</span>
             <button className="signout-btn" onClick={signOut} title="Sign out">⏻</button>
           </span>
-        ) : (
-          <a className="stat signin-link" href="#/login">Sign in</a>
-        )}
+        ) : null}
       </div>
     </header>
   )
@@ -64,15 +68,16 @@ function Header() {
 
 function Routed() {
   const parts = useHashRoute()
+  const { user } = useAuth()
 
   let content
-  if (!parts[0]) content = <Home />
+  if (!user) content = <Landing />
+  else if (!parts[0]) content = <Home />
   else if (parts[0] === 'study') content = <StudyGuide />
   else if (parts[0] === 'levels') content = <Levels />
   else if (parts[0] === 'level') content = <LevelPlay key={parts[1]} id={parts[1]} />
   else if (parts[0] === 'achievements') content = <Achievements />
   else if (parts[0] === 'progress') content = <ProgressTracker />
-  else if (parts[0] === 'login') content = <Login />
   else content = <Home />
 
   return (
