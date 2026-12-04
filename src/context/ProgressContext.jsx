@@ -40,7 +40,9 @@ export function ProgressProvider({ storageKey = 'bhs-progress-guest', children }
       .maybeSingle()
       .then(({ data, error }) => {
         if (cancelled) return
-        if (!error && data?.data) {
+        if (error) {
+          console.warn('Cloud progress load failed:', error.message)
+        } else if (data?.data) {
           setState({ ...initialState, ...data.data })
         }
         cloudLoaded.current = true
@@ -57,7 +59,9 @@ export function ProgressProvider({ storageKey = 'bhs-progress-guest', children }
       supabase
         .from('progress')
         .upsert({ user_id: cloudUserId, data: state, updated_at: new Date().toISOString() })
-        .then(() => {})
+        .then(({ error }) => {
+          if (error) console.warn('Cloud progress save failed:', error.message)
+        })
     }, 800)
     return () => clearTimeout(t)
   }, [storageKey, state, cloudUserId])
