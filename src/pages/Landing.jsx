@@ -188,11 +188,11 @@ export default function Landing() {
           <div className="lp-level-grid">
             {levels.map((l) => (
               <div key={l.id} className="lp-level">
-                <span className="lp-level-emoji">{LEVEL_EMOJI[l.id - 1]}</span>
-                <div>
+                <div className="lp-level-head">
+                  <span className="lp-level-emoji">{LEVEL_EMOJI[l.id - 1]}</span>
                   <small>Level {l.id}</small>
-                  <strong>{l.title}</strong>
                 </div>
+                <strong>{l.title}</strong>
                 <span className="lp-level-badge">🏅 {l.badge}</span>
               </div>
             ))}
