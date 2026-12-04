@@ -1266,3 +1266,6 @@ main.bare > * { animation: none; }
 .auth-overlay .quiz-input { width: 100%; box-sizing: border-box; }
 .auth-overlay .btn.ghost { width: 100%; }
 .auth-close { top: 10px; right: 12px; }
+
+/* equal-width confirm modal buttons */
+.confirm-actions .btn { flex: 1; }
