@@ -56,7 +56,9 @@ function Header() {
       <div className="header-stats">
         {user && (
           <>
-            <span className="stat" title="Points">⭐ {totalPoints} pts</span>
+            <span className="stat" title="Points">
+              ⭐ {totalPoints}<span className="pts-suffix"> pts</span>
+            </span>
             <span className="stat" title="Levels passed">🏅 {stars}/10</span>
           </>
         )}
