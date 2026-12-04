@@ -20,7 +20,10 @@ function parseHash() {
 function useHashRoute() {
   const [parts, setParts] = useState(parseHash)
   useEffect(() => {
-    const onChange = () => setParts(parseHash())
+    const onChange = () => {
+      setParts(parseHash())
+      window.scrollTo(0, 0)
+    }
     window.addEventListener('hashchange', onChange)
     return () => window.removeEventListener('hashchange', onChange)
   }, [])

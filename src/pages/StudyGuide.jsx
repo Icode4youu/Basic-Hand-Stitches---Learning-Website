@@ -126,9 +126,15 @@ export default function StudyGuide() {
 
       <nav className="lesson-nav">
         {studyDone ? (
-          <a className="btn primary" href="#/levels">Go to Level 1 →</a>
+          <a className="btn primary" href="#/level/1">Go to Level 1 →</a>
         ) : (
-          <button className="btn primary" onClick={completeStudy}>
+          <button
+            className="btn primary"
+            onClick={() => {
+              completeStudy()
+              window.location.hash = '#/level/1'
+            }}
+          >
             I've finished reading — unlock Level 1
           </button>
         )}
