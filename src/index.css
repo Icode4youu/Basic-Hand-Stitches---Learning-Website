@@ -1257,7 +1257,12 @@ main.bare > * { animation: none; }
 }
 .auth-overlay .auth-tab.active { background: var(--accent); color: #fff; box-shadow: none; }
 .auth-overlay .google-btn { width: 100%; }
-.auth-overlay .login-guest { display: flex; flex-direction: column; gap: 10px; }
+.auth-overlay .login-guest {
+  display: flex; flex-direction: column; gap: 10px; align-items: stretch;
+}
+.auth-overlay .login-guest .btn { width: 100%; }
+.auth-overlay .login-divider { margin: 14px 0; }
+.auth-overlay .auth-tabs { width: 100%; box-sizing: border-box; }
 .auth-overlay .quiz-input { width: 100%; box-sizing: border-box; }
 .auth-overlay .btn.ghost { width: 100%; }
 .auth-close { top: 10px; right: 12px; }
