@@ -21,7 +21,7 @@ const FEATURES = [
   {
     icon: '⏱️',
     title: 'Beat the timer',
-    text: 'Every question is a 20-second race. Time\'s up? No worries — the answer is shown so you learn as you play.',
+    text: 'Every question is a 50-second race. Time\'s up? No worries — the answer is shown so you learn as you play.',
   },
   {
     icon: '🏅',

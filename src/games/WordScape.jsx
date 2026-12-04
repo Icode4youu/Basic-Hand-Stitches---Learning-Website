@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import Timer from '../components/Timer'
 import { sfx } from '../lib/sfx'
 
-const TIME_LIMIT = 20
+const TIME_LIMIT = 50
 
 // Wordscapes-style game: for each clue, the student taps scrambled
 // letter tiles to fill the answer boxes. Wrong answers can be fixed

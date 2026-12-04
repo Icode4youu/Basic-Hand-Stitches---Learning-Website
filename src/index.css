@@ -1176,3 +1176,11 @@ main.bare > * { animation: none; }
 }
 .sync-dot.ok { background: var(--green); animation: pulseLow 2.4s ease-in-out infinite; }
 .sync-dot.err { background: #d96a5a; }
+
+/* match game: prevent selects/illustrations overflowing on mobile */
+.match-card select { width: 100%; max-width: 100%; }
+.match-card .stitch-fig { width: 100%; }
+.match-card svg { width: 100%; height: auto; display: block; }
+@media (max-width: 720px) {
+  .match-card select { font-size: 0.8rem; padding: 8px 6px; }
+}

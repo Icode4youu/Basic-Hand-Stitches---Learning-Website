@@ -3,7 +3,7 @@ import StitchIllustration from '../components/StitchIllustration'
 import Timer from '../components/Timer'
 import { sfx } from '../lib/sfx'
 
-const TIME_LIMIT = 20
+const TIME_LIMIT = 50
 
 // Unified quiz engine. Items have kind: 'mcq' | 'text' | 'order'.
 // Shows immediate feedback with an explanation after every answer.

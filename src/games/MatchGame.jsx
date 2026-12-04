@@ -3,7 +3,7 @@ import StitchIllustration from '../components/StitchIllustration'
 import Timer from '../components/Timer'
 import { sfx } from '../lib/sfx'
 
-const TIME_LIMIT = 60 // seconds for the whole matching board
+const TIME_LIMIT = 120 // seconds for the whole matching board
 
 // Match stitch names to their descriptions. Each stitch card shows its
 // illustration; the student picks the matching description for each one.
