@@ -142,13 +142,14 @@ export default function Landing() {
               <span className="lp-point">🏅 Badges & points</span>
             </div>
             <div className="lp-cta-row">
-              <button className="btn light big" onClick={openAuth}>
-                🚀 Start your journey
+              <button className="btn lp-cta-primary" onClick={openAuth}>
+                Start your journey <span className="cta-arrow">→</span>
               </button>
-              <button className="lp-text-btn" onClick={openAuth}>
-                Already have an account? Sign in
+              <button className="btn lp-cta-secondary" onClick={openAuth}>
+                🔑 Sign in
               </button>
             </div>
+            <p className="lp-cta-note">Free to join — takes 10 seconds to start playing.</p>
           </div>
 
           <div className="lp-demo-slot">

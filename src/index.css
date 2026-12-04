@@ -599,11 +599,10 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 24px 28
   }
   .site-header nav::-webkit-scrollbar { display: none; }
   .site-header nav a { white-space: nowrap; font-size: 0.9rem; }
-  .header-stats { margin-left: auto; }
+  .header-stats { margin-left: auto; gap: 8px; }
   .stat { font-size: 0.8rem; padding: 3px 10px; }
   .progress-summary { grid-template-columns: repeat(2, 1fr); }
   .site-header { flex-wrap: wrap; gap: 10px; }
-  .header-stats { margin-left: 0; }
   /* mobile dashboard: stack hero stats below, sidebar below main */
   .hero-banner.hero-slim { flex-direction: column; }
   .hero-stats { grid-template-columns: repeat(4, 1fr); min-width: 0; }
@@ -917,14 +916,23 @@ main.bare > * { animation: none; }
 }
 
 /* ---------- landing: CTA + animated headline ---------- */
-.lp-cta-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.lp-cta-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
 .btn.big { padding: 13px 30px; font-size: 1.05rem; }
-.lp-text-btn {
-  background: none; border: none; cursor: pointer; padding: 0;
-  color: #cfdcec; font-size: 0.9rem; font-family: inherit; font-weight: 600;
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.4); padding-bottom: 2px;
+.lp-cta-primary {
+  background: #fff; color: #1d3a5f; padding: 14px 30px; font-size: 1.02rem;
+  border-radius: 999px; font-weight: 800;
+  display: inline-flex; align-items: center; gap: 10px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
 }
-.lp-text-btn:hover { color: #ffd98a; border-bottom-color: #ffd98a; }
+.lp-cta-primary:hover:not(:disabled) { background: #ffd98a; }
+.lp-cta-primary .cta-arrow { font-weight: 800; transition: transform 0.2s ease; display: inline-block; }
+.lp-cta-primary:hover .cta-arrow { transform: translateX(5px); }
+.lp-cta-secondary {
+  background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.45);
+  padding: 13px 24px; border-radius: 999px; font-weight: 700; font-size: 0.95rem;
+}
+.lp-cta-secondary:hover:not(:disabled) { border-color: #ffd98a; color: #ffd98a; }
+.lp-cta-note { margin: 14px 0 0; font-size: 0.8rem; color: #9fb2cc; }
 
 /* animated gradient text on the headline */
 .lp-accent {
