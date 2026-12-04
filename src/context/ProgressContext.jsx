@@ -20,16 +20,33 @@ function loadState(key) {
 
 const ProgressContext = createContext(null)
 
+function hasProgress(s) {
+  return s.studyDone || Object.keys(s.levelResults || {}).length > 0
+}
+
+// Merge two progress states, keeping the best result per level.
+function mergeProgress(a, b) {
+  const levelResults = { ...a.levelResults }
+  for (const [id, r] of Object.entries(b.levelResults || {})) {
+    if (!levelResults[id] || r.percent > levelResults[id].percent) {
+      levelResults[id] = r
+    }
+  }
+  return { studyDone: a.studyDone || b.studyDone, levelResults }
+}
+
 // storageKey is per-user, so each signed-in account keeps its own progress.
 // Signed-in (non-guest) users also sync their progress to the Supabase
-// `progress` table so it follows them across devices.
+// `progress` table so it follows them across devices. When a guest signs
+// in, any existing guest progress is merged in and uploaded to the cloud.
 export function ProgressProvider({ storageKey = 'bhs-progress-guest', children }) {
   const { user } = useAuth()
   const cloudUserId = user && !user.guest && supabase ? user.id : null
   const cloudLoaded = useRef(false)
   const [state, setState] = useState(() => loadState(storageKey))
 
-  // Load cloud progress for signed-in users; fall back to local copy if no row.
+  // Load cloud progress for signed-in users; merge in any guest progress
+  // stored on this device so it migrates to the account on next save.
   useEffect(() => {
     if (!cloudUserId) return
     let cancelled = false
@@ -40,10 +57,14 @@ export function ProgressProvider({ storageKey = 'bhs-progress-guest', children }
       .maybeSingle()
       .then(({ data, error }) => {
         if (cancelled) return
+        const guest = loadState('bhs-progress-guest')
         if (error) {
           console.warn('Cloud progress load failed:', error.message)
-        } else if (data?.data) {
-          setState({ ...initialState, ...data.data })
+          if (hasProgress(guest)) setState({ ...initialState, ...guest })
+        } else {
+          const cloud = data?.data || initialState
+          const merged = hasProgress(guest) ? mergeProgress(cloud, guest) : cloud
+          setState({ ...initialState, ...merged })
         }
         cloudLoaded.current = true
       })
