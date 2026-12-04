@@ -1074,3 +1074,32 @@ main.bare > * { animation: none; }
   .demo-box { width: 30px; height: 36px; }
   .demo-tile { width: 27px; height: 30px; }
 }
+
+/* ---------- dashboard hero polish ---------- */
+.hero-greet { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.rank-chip {
+  font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em;
+  background: rgba(255, 217, 138, 0.15); border: 1px solid rgba(255, 217, 138, 0.5);
+  color: #ffd98a; padding: 4px 12px; border-radius: 999px;
+}
+.hero-progress { display: flex; align-items: center; gap: 12px; margin: 4px 0 16px; max-width: 420px; }
+.hero-progress-track {
+  flex: 1; height: 9px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 217, 138, 0.3);
+  overflow: hidden;
+}
+.hero-progress-fill {
+  height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #ffd98a, #f0a35e);
+  transition: width 0.6s ease;
+}
+.hero-progress-label { font-size: 0.72rem; font-weight: 800; color: #cfdcec; white-space: nowrap; }
+
+/* tighter mobile hero */
+@media (max-width: 560px) {
+  .hero-slim .hero-inner { padding: 14px 16px; }
+  .hero-slim h1 { font-size: 1.3rem; }
+  .hero-stats { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .hero-stat { padding: 8px 6px; }
+  .hero-actions .btn { font-size: 0.85rem; padding: 9px 16px; }
+}

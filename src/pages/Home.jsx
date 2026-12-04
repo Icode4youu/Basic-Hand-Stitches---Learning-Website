@@ -13,11 +13,11 @@ const cards = [
 const LEVEL_EMOJI = ['🔤', '🧩', '🪡', '🔍', '✍️', '⚖️', '🕵️', '🧵', '❓', '👑']
 
 function rankFor(stars) {
-  if (stars >= 10) return '🏆 Stitch Master'
-  if (stars >= 7) return '🧵 Expert Sewer'
-  if (stars >= 4) return '✂️ Skilled Stitcher'
-  if (stars >= 1) return '📌 Apprentice'
-  return '🌱 Novice Sewer'
+  if (stars >= 10) return { label: 'Stitch Master', icon: '🏆' }
+  if (stars >= 7) return { label: 'Expert Sewer', icon: '🧵' }
+  if (stars >= 4) return { label: 'Skilled Stitcher', icon: '✂️' }
+  if (stars >= 1) return { label: 'Apprentice', icon: '📌' }
+  return { label: 'Novice Sewer', icon: '🌱' }
 }
 
 export default function Home() {
@@ -25,14 +25,24 @@ export default function Home() {
     useProgress()
   const { user } = useAuth()
   const next = levels.find((l) => !levelResults[l.id]?.passed)
+  const rank = rankFor(stars)
+  const pct = Math.round((stars / 10) * 100)
 
   return (
     <div className="home">
       <section className="hero-banner hero-slim">
         <div className="hero-inner">
-          <span className="hero-kicker">🪡 STITCH QUEST</span>
+          <div className="hero-greet">
+            <span className="hero-kicker">🪡 STITCH QUEST</span>
+            <span className="rank-chip">{rank.icon} {rank.label}</span>
+          </div>
           <h1>{user ? `Welcome back, ${user.name.split(' ')[0]}!` : 'Become a Stitch Master!'}</h1>
-          <p>{studyDone ? `Rank: ${rankFor(stars)} — keep stitching!` : 'Learn. Practice. Play. Master the five basic hand stitches.'}</p>
+          <div className="hero-progress">
+            <div className="hero-progress-track">
+              <div className="hero-progress-fill" style={{ width: `${pct}%` }} />
+            </div>
+            <span className="hero-progress-label">{stars}/10 levels · {pct}%</span>
+          </div>
           <div className="hero-actions">
             <a className="btn light" href={studyDone ? '#/levels' : '#/study'}>
               {studyDone ? 'Play Mini-Games 🎮' : 'Start Learning 📖'}
