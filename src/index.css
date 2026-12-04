@@ -1121,3 +1121,8 @@ main.bare > * { animation: none; }
   .stat.star::after { content: ''; }
   .header-stats .stat b { font-size: 0.75rem; }
 }
+
+/* shorten stat chips on mobile */
+@media (max-width: 720px) {
+  .pts-suffix { display: none; }
+}
