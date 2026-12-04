@@ -1103,3 +1103,9 @@ main.bare > * { animation: none; }
   .hero-stat { padding: 8px 6px; }
   .hero-actions .btn { font-size: 0.85rem; padding: 9px 16px; }
 }
+
+/* hide speaker on mobile; keep header stats on the brand row */
+@media (max-width: 720px) {
+  .sfx-btn { display: none; }
+  .header-stats { flex-wrap: nowrap; }
+}
