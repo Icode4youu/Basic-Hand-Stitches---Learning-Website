@@ -784,8 +784,8 @@ body { overscroll-behavior-y: none; }
 }
 
 /* ---------- landing split hero (full-bleed) ---------- */
-.main.bare { max-width: none; padding: 0; }
-.main.bare > * { animation: none; }
+main.bare { max-width: none; padding: 0; }
+main.bare > * { animation: none; }
 .lp-hero {
   position: relative; z-index: 1; overflow: hidden;
   background: linear-gradient(135deg, #162e4d 0%, #1d3a5f 45%, #2c4f7c 100%);
