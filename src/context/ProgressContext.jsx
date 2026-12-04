@@ -87,9 +87,17 @@ export function ProgressProvider({ storageKey = 'bhs-progress-guest', children }
     localStorage.setItem(storageKey, JSON.stringify(state))
     if (!cloudUserId || !cloudLoaded.current) return
     const t = setTimeout(() => {
+      const points = levels.reduce(
+        (sum, lvl) => sum + (state.levelResults[lvl.id] ? state.levelResults[lvl.id].correct * lvl.pointsPerCorrect : 0),
+        0
+      )
       supabase
         .from('progress')
-        .upsert({ user_id: cloudUserId, data: state, updated_at: new Date().toISOString() })
+        .upsert({
+          user_id: cloudUserId,
+          data: { ...state, _name: user.name, _points: points },
+          updated_at: new Date().toISOString(),
+        })
         .then(({ error }) => {
           if (error) {
             console.warn('Cloud progress save failed:', error.message)

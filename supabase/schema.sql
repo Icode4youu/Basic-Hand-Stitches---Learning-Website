@@ -63,3 +63,16 @@ select
   data -> 'levelResults' as level_results,
   updated_at
 from public.progress;
+
+-- Leaderboard: exposes only name + points to every signed-in user.
+-- Runs as the view owner so it bypasses the per-user RLS on progress.
+create or replace view public.leaderboard as
+select
+  user_id,
+  data ->> '_name'   as name,
+  coalesce((data ->> '_points')::int, 0) as points,
+  updated_at
+from public.progress
+order by coalesce((data ->> '_points')::int, 0) desc;
+
+grant select on public.leaderboard to authenticated;

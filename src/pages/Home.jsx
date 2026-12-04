@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext'
 import { levels } from '../data/levels'
 import StitchIllustration from '../components/StitchIllustration'
 import Icon from '../components/Icon'
+import Leaderboard from '../components/Leaderboard'
 
 const cards = [
   { to: '#/study', icon: 'study', title: 'Learning Module', text: 'Lessons & demos', cls: 'blue' },
@@ -85,6 +86,13 @@ export default function Home() {
               {['running', 'backstitch', 'basting', 'blanket', 'slip'].map((t) => (
                 <StitchIllustration key={t} type={t} />
               ))}
+            </div>
+          </section>
+
+          <section className="home-section tight">
+            <h2><Icon name="trophy" size={18} /> Class leaderboard</h2>
+            <div className="lb-card">
+              <Leaderboard />
             </div>
           </section>
         </div>
