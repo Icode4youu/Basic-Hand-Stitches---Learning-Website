@@ -47,6 +47,11 @@ export default function Landing() {
             badges as you master each stitch.
           </p>
         </div>
+        <div className="hero-floats" aria-hidden="true">
+          <div className="hero-float f1"><StitchIllustration type="running" label={false} /></div>
+          <div className="hero-float f2"><StitchIllustration type="backstitch" label={false} /></div>
+          <div className="hero-float f3"><StitchIllustration type="slip" label={false} /></div>
+        </div>
       </section>
 
       <section className="landing-body">

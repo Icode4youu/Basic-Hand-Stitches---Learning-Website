@@ -608,3 +608,113 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 24px 28
   .home-grid { grid-template-columns: 1fr; }
   .stitch-strip.compact { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
 }
+
+/* ---------- animations ---------- */
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+  50% { transform: translate(14px, -12px) rotate(5deg); }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.85); }
+  70% { transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes sheen {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  60%, 100% { transform: translateX(240%) skewX(-18deg); }
+}
+@keyframes pulseLow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+main > * { animation: pageIn 0.5s ease both; }
+
+/* staggered entrances */
+.landing-card, .feature-list li, .hub-card, .side-card, .summary-card,
+.level-card, .stitch-fig, .step-card, .landing-features > * {
+  animation: fadeUp 0.55s ease both;
+}
+.feature-list li:nth-child(1), .hub-card:nth-child(1), .side-card:nth-child(1) { animation-delay: 0.05s; }
+.feature-list li:nth-child(2), .hub-card:nth-child(2), .side-card:nth-child(2) { animation-delay: 0.12s; }
+.feature-list li:nth-child(3), .hub-card:nth-child(3), .side-card:nth-child(3) { animation-delay: 0.19s; }
+.feature-list li:nth-child(4), .hub-card:nth-child(4), .side-card:nth-child(4) { animation-delay: 0.26s; }
+.landing-card { animation: popIn 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+
+/* floating stitch illustrations (gentle, everywhere) */
+.stitch-fig { animation: floaty 5.5s ease-in-out infinite; }
+.stitch-strip .stitch-fig:nth-child(2) { animation-delay: 0.6s; animation-duration: 6.5s; }
+.stitch-strip .stitch-fig:nth-child(3) { animation-delay: 1.1s; animation-duration: 7s; }
+.stitch-strip .stitch-fig:nth-child(4) { animation-delay: 1.6s; animation-duration: 5.8s; }
+.stitch-strip .stitch-fig:nth-child(5) { animation-delay: 2s; animation-duration: 6.2s; }
+
+/* buttons feel alive */
+.btn { transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s; position: relative; overflow: hidden; }
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(61, 50, 41, 0.18); }
+.btn:active:not(:disabled) { transform: translateY(0) scale(0.97); }
+.btn.primary::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: sheen 3.5s ease-in-out infinite;
+}
+
+/* header polish */
+.site-header { box-shadow: 0 2px 14px rgba(61, 50, 41, 0.06); }
+.brand-icon { display: inline-block; transition: transform 0.3s ease; }
+.brand:hover .brand-icon { transform: rotate(-14deg) scale(1.12); }
+
+/* map dots pop */
+.map-dot { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.map-dot:hover { transform: scale(1.1); box-shadow: 0 4px 10px rgba(61, 50, 41, 0.2); }
+.map-dot.done { animation: popIn 0.4s ease both; }
+
+/* timer urgency */
+.timer.low .timer-num { animation: pulseLow 0.8s ease-in-out infinite; }
+.timer-bar { transition: width 1s linear, background 0.3s; }
+
+/* selection + focus */
+::selection { background: var(--accent); color: #fff; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+/* ---------- landing page polish ---------- */
+.landing { position: relative; overflow: hidden; }
+.landing::before,
+.landing::after {
+  content: ''; position: absolute; border-radius: 50%;
+  filter: blur(70px); opacity: 0.5; pointer-events: none; z-index: 0;
+}
+.landing::before {
+  width: 420px; height: 420px; top: -140px; right: -80px;
+  background: radial-gradient(circle, #f3d9c8, transparent 70%);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+.landing::after {
+  width: 380px; height: 380px; bottom: -120px; left: -100px;
+  background: radial-gradient(circle, #dfe9f5, transparent 70%);
+  animation: drift 20s ease-in-out infinite alternate-reverse;
+}
+.landing .hero-banner, .landing .landing-body { position: relative; z-index: 1; }
+
+.hero-floats { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hero-float {
+  position: absolute; opacity: 0.35; animation: drift 9s ease-in-out infinite;
+}
+.hero-float.f1 { top: 8%; right: 6%; animation-duration: 8s; }
+.hero-float.f2 { top: 55%; right: 20%; animation-duration: 11s; animation-delay: 1.5s; }
+.hero-float.f3 { bottom: 6%; right: 34%; animation-duration: 10s; animation-delay: 3s; }
+.hero-float .stitch-fig { animation: none; width: 110px; }
+.hero-float .stitch-fig svg { display: block; }
+
+.landing-body { animation: fadeUp 0.6s ease 0.15s both; }
