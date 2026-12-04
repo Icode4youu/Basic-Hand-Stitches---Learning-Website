@@ -25,7 +25,7 @@ body {
 a { color: inherit; text-decoration: none; }
 
 .app { min-height: 100vh; display: flex; flex-direction: column; }
-main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 20px 48px; }
+main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 24px 28px 48px; }
 
 /* ---------- header ---------- */
 .site-header {
@@ -148,6 +148,16 @@ main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 20p
 .side-empty { margin: 4px 0 0; font-size: 0.82rem; color: var(--muted); }
 .mini-steps { margin: 4px 0 0; padding-left: 20px; font-size: 0.85rem; line-height: 1.9; color: var(--muted); }
 .mini-steps b { color: var(--text); }
+.level-map { display: flex; flex-wrap: wrap; gap: 7px; }
+.map-dot {
+  width: 34px; height: 34px; border-radius: 10px; font-size: 0.82rem;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; text-decoration: none;
+}
+.map-dot.done { background: var(--green-soft); color: var(--green); border: 1px solid var(--green); }
+.map-dot.open { background: var(--accent); color: #fff; }
+.map-dot.locked { background: var(--bg); color: var(--muted); border: 1px dashed var(--border); }
+.map-dot:hover { transform: scale(1.08); }
 .badge-chip {
   display: inline-block; background: var(--green-soft); color: var(--green);
   font-weight: 700; font-size: 0.78rem; padding: 5px 11px; border-radius: 999px;

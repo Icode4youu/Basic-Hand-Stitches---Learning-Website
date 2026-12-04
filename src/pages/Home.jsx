@@ -21,7 +21,8 @@ function rankFor(stars) {
 }
 
 export default function Home() {
-  const { studyDone, levelResults, totalPoints, stars, badges, perfectBadges } = useProgress()
+  const { studyDone, levelResults, totalPoints, stars, badges, perfectBadges, isLevelUnlocked } =
+    useProgress()
   const { user } = useAuth()
   const next = levels.find((l) => !levelResults[l.id]?.passed)
 
@@ -100,6 +101,27 @@ export default function Home() {
                 <a className="btn primary small" href="#/study">Study now</a>
               </>
             )}
+          </div>
+
+          <div className="side-card">
+            <small className="side-label">Level map</small>
+            <div className="level-map">
+              {levels.map((l) => {
+                const passed = levelResults[l.id]?.passed
+                const unlocked = isLevelUnlocked(l.id)
+                const cls = passed ? 'done' : unlocked ? 'open' : 'locked'
+                return (
+                  <a
+                    key={l.id}
+                    href={unlocked ? `#/level/${l.id}` : '#/levels'}
+                    className={`map-dot ${cls}`}
+                    title={`Level ${l.id}: ${l.title}${passed ? ' ✓' : unlocked ? '' : ' 🔒'}`}
+                  >
+                    {passed ? '✓' : unlocked ? l.id : '🔒'}
+                  </a>
+                )
+              })}
+            </div>
           </div>
 
           <div className="side-card">
