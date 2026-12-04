@@ -82,6 +82,27 @@ function Header() {
   )
 }
 
+const BOTTOM_TABS = [
+  { to: '#/', icon: '🏠', label: 'Home', match: (p) => !p[0] },
+  { to: '#/study', icon: '📖', label: 'Study', match: (p) => p[0] === 'study' },
+  { to: '#/levels', icon: '🎮', label: 'Games', match: (p) => p[0] === 'levels' || p[0] === 'level' },
+  { to: '#/achievements', icon: '🏅', label: 'Badges', match: (p) => p[0] === 'achievements' || p[0] === 'progress' },
+]
+
+function BottomNav() {
+  const parts = useHashRoute()
+  return (
+    <nav className="bottom-nav">
+      {BOTTOM_TABS.map((t) => (
+        <a key={t.label} href={t.to} className={t.match(parts) ? 'active' : ''}>
+          <span className="bn-icon">{t.icon}</span>
+          <span className="bn-label">{t.label}</span>
+        </a>
+      ))}
+    </nav>
+  )
+}
+
 function Routed() {
   const parts = useHashRoute()
   const { user } = useAuth()
@@ -102,6 +123,7 @@ function Routed() {
       <main>
         <ErrorBoundary>{content}</ErrorBoundary>
       </main>
+      {user && <BottomNav />}
       <footer className="site-footer">
         <p>Basic Hand Stitches — Gamified Learning Module</p>
       </footer>
