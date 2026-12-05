@@ -8,26 +8,31 @@ const stitches = [
   {
     name: 'Running Stitch',
     illustration: 'running',
+    video: 'W4nhj8kMpAI',
     text: 'A simple stitch made by passing the needle in and out of the fabric. It consists of small, even stitches and is one of the simplest hand stitches.',
   },
   {
     name: 'Backstitch',
     illustration: 'backstitch',
+    video: 'wkXhtkO0zK0',
     text: 'A stitch commonly used to join fabric securely with overlapping stitches. It is used to create a strong and durable seam.',
   },
   {
     name: 'Basting Stitch',
     illustration: 'basting',
+    video: 'YsRer8fI8Eo',
     text: 'A temporary stitch used to hold fabric pieces together before permanent sewing. It is not meant for permanent seams.',
   },
   {
     name: 'Blanket Stitch',
     illustration: 'blanket',
+    video: 'Wcf9iJHST94',
     text: 'A stitch that creates loops along the edge of the fabric. It can be used to finish fabric edges and for decorative edge finishing.',
   },
   {
     name: 'Slip Stitch',
     illustration: 'slip',
+    video: 'chglZa9lQYk',
     text: 'A stitch designed to make nearly invisible stitches when joining folded fabric edges. It is commonly used for hemming.',
   },
 ]
@@ -119,6 +124,23 @@ export default function StudyGuide() {
             <div>
               <h3>{s.name}</h3>
               <p>{s.text}</p>
+              <div className="yt-embed">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${s.video}`}
+                  title={`${s.name} video tutorial`}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <a
+                className="yt-link"
+                href={`https://www.youtube.com/watch?v=${s.video}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                ▶ Watch on YouTube
+              </a>
             </div>
           </div>
         ))}
