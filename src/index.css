@@ -1317,3 +1317,9 @@ main.bare > * { animation: none; }
   font-size: 0.78rem; font-weight: 700; color: var(--accent);
 }
 .yt-link:hover { text-decoration: underline; }
+
+/* guide stitch: illustration+text row, video full-width below */
+.guide-stitch { display: block; }
+.guide-stitch-row { display: flex; gap: 16px; align-items: flex-start; }
+.guide-stitch .yt-embed { margin-top: 12px; }
+.yt-mount { position: absolute; inset: 0; }

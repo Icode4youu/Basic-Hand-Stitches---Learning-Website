@@ -1,8 +1,72 @@
+import { useEffect, useRef } from 'react'
 import { useProgress } from '../context/ProgressContext'
 import StitchIllustration from '../components/StitchIllustration'
 
 // Study guide – reading material students must finish before Level 1.
 // All content is derived from the GAMIFIED LEARNING MODULE document.
+
+// --- YouTube IFrame API: pause all other players when one starts ---
+let ytPromise = null
+const players = new Set()
+
+function loadYouTubeAPI() {
+  if (ytPromise) return ytPromise
+  ytPromise = new Promise((resolve) => {
+    if (window.YT?.Player) return resolve(window.YT)
+    const tag = document.createElement('script')
+    tag.src = 'https://www.youtube.com/iframe_api'
+    document.head.appendChild(tag)
+    const prev = window.onYouTubeIframeAPIReady
+    window.onYouTubeIframeAPIReady = () => {
+      prev?.()
+      resolve(window.YT)
+    }
+  })
+  return ytPromise
+}
+
+function YouTubeEmbed({ video, title }) {
+  const mount = useRef(null)
+
+  useEffect(() => {
+    let player
+    let dead = false
+    loadYouTubeAPI().then((YT) => {
+      if (dead || !mount.current) return
+      player = new YT.Player(mount.current, {
+        videoId: video,
+        width: '100%',
+        height: '100%',
+        playerVars: { rel: 0, modestbranding: 1 },
+        events: {
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.PLAYING) {
+              players.forEach((p) => {
+                if (p !== player) {
+                  try { p.pauseVideo() } catch { /* not ready */ }
+                }
+              })
+            }
+          },
+        },
+      })
+      players.add(player)
+    })
+    return () => {
+      dead = true
+      if (player) {
+        players.delete(player)
+        try { player.destroy() } catch { /* noop */ }
+      }
+    }
+  }, [video])
+
+  return (
+    <div className="yt-embed">
+      <div ref={mount} className="yt-mount" title={title} />
+    </div>
+  )
+}
 
 const stitches = [
   {
@@ -118,30 +182,24 @@ export default function StudyGuide() {
         <h2>The five basic hand stitches</h2>
         {stitches.map((s) => (
           <div key={s.name} className="guide-stitch">
-            <div className="guide-stitch-fig">
-              <StitchIllustration type={s.illustration} label={false} />
-            </div>
-            <div>
-              <h3>{s.name}</h3>
-              <p>{s.text}</p>
-              <div className="yt-embed">
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${s.video}`}
-                  title={`${s.name} video tutorial`}
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+            <div className="guide-stitch-row">
+              <div className="guide-stitch-fig">
+                <StitchIllustration type={s.illustration} label={false} />
               </div>
-              <a
-                className="yt-link"
-                href={`https://www.youtube.com/watch?v=${s.video}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                ▶ Watch on YouTube
-              </a>
+              <div>
+                <h3>{s.name}</h3>
+                <p>{s.text}</p>
+              </div>
             </div>
+            <YouTubeEmbed video={s.video} title={`${s.name} video tutorial`} />
+            <a
+              className="yt-link"
+              href={`https://www.youtube.com/watch?v=${s.video}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              ▶ Watch on YouTube
+            </a>
           </div>
         ))}
       </section>
