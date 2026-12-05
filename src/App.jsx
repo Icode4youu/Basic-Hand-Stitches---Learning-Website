@@ -10,6 +10,7 @@ import ProgressTracker from './pages/ProgressTracker'
 import Landing from './pages/Landing'
 import ErrorBoundary from './components/ErrorBoundary'
 import Icon from './components/Icon'
+import { useScrollReveal } from './lib/reveal'
 
 // Tiny hash router so the app works when opened from any static host.
 function parseHash() {
@@ -176,6 +177,7 @@ function BottomNav() {
 function Routed() {
   const parts = useHashRoute()
   const { user } = useAuth()
+  useScrollReveal(parts.join('/') + Boolean(user))
 
   let content
   if (!user) content = <Landing />

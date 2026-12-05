@@ -45,19 +45,7 @@ const STEPS = [
   { n: 4, t: 'Become a master', d: 'Collect all 10 badges and perfect-score bonuses to earn the Stitch Master title.' },
 ]
 
-// Adds .visible to .reveal elements when they enter the viewport.
-function useScrollReveal(deps = []) {
-  useEffect(() => {
-    const els = document.querySelectorAll('.reveal')
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('visible')),
-      { threshold: 0.15 }
-    )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps)
-}
+import { useScrollReveal } from '../lib/reveal'
 
 export default function Landing() {
   const { user, signInWithGoogle, signInWithEmail, signUpWithEmail, signInAsGuest } = useAuth()
